@@ -4,3 +4,16 @@
 @media(min-width:500px){.species-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.species-card img{height:145px}}
 
 .ciervo-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}.ciervo-section h3{margin:0 0 4px;color:var(--forest);font-size:1rem}.ciervo-section .hint{margin-top:0}.field-label input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}.result-details{line-height:1.6}.result-category{max-width:180px;text-align:right}
+
+.measurement-guide{margin:18px 0 4px;display:grid;gap:10px}
+.guide-block{border:1px solid var(--line);border-radius:12px;background:#faf9f4;overflow:hidden}
+.guide-block summary{cursor:pointer;list-style:none;padding:14px 15px;font-weight:800;color:var(--forest);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide-block summary::-webkit-details-marker{display:none}
+.guide-block summary::after{content:"＋";font-size:1.15rem;color:var(--gold);flex:0 0 auto}
+.guide-block[open] summary::after{content:"−"}
+.guide-content{padding:0 15px 15px;color:var(--ink);font-size:.87rem;line-height:1.58}
+.guide-content h4{font-size:.9rem;color:var(--forest);margin:14px 0 4px}
+.guide-content p{margin:4px 0 9px}
+.guide-content ul{padding-left:19px;margin:6px 0}
+.guide-content li{margin:7px 0}
+.guide-note{border-left:3px solid var(--gold);padding:9px 11px;background:#f2eee3;border-radius:0 7px 7px 0;color:#665a3e;font-size:.8rem;margin-top:12px!important}

@@ -21,6 +21,73 @@ ciervo: {
  jabali:{name:'Jabalí',fields:OTHER_SPECIES_ENGINE.fields.jabali},montes:{name:'Macho montés',fields:OTHER_SPECIES_ENGINE.fields.montes},gamo:{name:'Gamo',fields:OTHER_SPECIES_ENGINE.fields.gamo},muflon:{name:'Muflón',fields:OTHER_SPECIES_ENGINE.fields.muflon},arrui:{name:'Arruí',fields:OTHER_SPECIES_ENGINE.fields.arrui}
 };
 
+
+const MEASUREMENT_GUIDES = {
+  general: `<details class="guide-block" open><summary>Antes de empezar · consejos generales</summary><div class="guide-content">
+    <ul>
+      <li><b>Herramientas:</b> cinta métrica metálica flexible, corredera, calibrador y báscula, según la medida.</li>
+      <li><b>Prepara el trofeo:</b> trabaja con la pieza limpia, seca, estable y bien iluminada. No fuerces ni deformes la cinta.</li>
+      <li><b>Repite:</b> toma cada medida dos veces y comprueba cualquier diferencia antes de anotarla.</li>
+      <li><b>Separa lados:</b> registra derecha e izquierda por separado cuando el formulario lo solicite.</li>
+      <li><b>Respeta las unidades:</b> centímetros con apreciación de 1 mm; milímetros con 0,1 mm; kilogramos con 10 g. Las valoraciones visuales se anotan en medios puntos cuando corresponda.</li>
+      <li><b>No inventes:</b> si no puedes medir un dato, no lo sustituyas por cero ni por una estimación improvisada.</li>
+      <li><b>Roturas:</b> en las fichas oficiales consultadas, las partes rotas se miden hasta el lugar de la fractura; no se convierten automáticamente en una penalización.</li>
+    </ul>
+    <p class="guide-note">Esta guía facilita la toma de datos. No acredita una homologación ni sustituye la revisión de un evaluador homologador.</p>
+  </div></details>`,
+  ciervo: `<details class="guide-block" open><summary>Ciervo · cómo tomar las medidas</summary><div class="guide-content">
+    <h4>Longitud de las cuernas</h4><p>Apoya la cinta en el borde inferior externo de la roseta y sigue la curvatura exterior hasta el extremo de la punta de la corona que dé mayor longitud. Presiona la cinta contra la cuerna a unos 3–4 cm de la roseta e intenta no cambiar de dirección.</p>
+    <h4>Luchaderas y puntas centrales</h4><p>La luchadera se mide por la cara anteroinferior desde su unión con la roseta hasta el extremo. La punta central se mide también por la cara anteroinferior, desde la bisectriz del ángulo que forma con la cuerna hasta el extremo. Si termina en horquilla, se toma la punta más larga.</p>
+    <h4>Rosetas y perímetros H1/H2</h4><p>En cada roseta, busca la sección de mayor grosor y no adaptes la cinta a las rugosidades. Para H1 y H2, localiza los tramos indicados en el formulario y mide la sección más delgada de cada tramo, sin dejarte llevar por otras puntas.</p>
+    <h4>Peso y envergadura</h4><p>Pesa las cuernas naturalmente unidas al cráneo, limpio y sin materia extraña. En cráneo completo sin mandíbula inferior, la ficha indica deducir 0,70 kg. La envergadura es la máxima separación interior entre las cuernas, tomada perpendicularmente al eje central.</p>
+    <h4>Puntas y corona</h4><p>Cuenta como punta la que mida más de 2 cm y cuya longitud supere la anchura de su base. En caso de rotura, se considera si alcanza al menos 2 cm. Para la corona, cuenta las puntas situadas por encima de la central; mide por su parte más corta desde la bisectriz con la cuerna. Una corona necesita al menos cinco puntas computables entre ambas cuernas para puntuar.</p>
+    <h4>Belleza y penalizaciones</h4><p>Color, perlado y calidad de puntas se valoran visualmente. Las segundas luchaderas se miden con el mismo criterio que las puntas centrales y se valoran individualmente. No asignes penalizaciones por intuición: consulta los defectos descritos en la ficha.</p>
+    <p class="guide-note">Referencia: ficha de valoración de ciervo de la Comisión Regional de Homologación de Trofeos de Caza de Castilla-La Mancha.</p>
+  </div></details>`,
+  jabali: `<details class="guide-block" open><summary>Jabalí · colmillos y amoladeras</summary><div class="guide-content">
+    <h4>Longitud de los colmillos inferiores</h4><p>Sigue la curvatura exterior desde la raíz hasta el extremo. Si el colmillo no puede separarse de la cantonera, comienza en el borde de la cantonera junto al colmillo.</p>
+    <h4>Anchura de los colmillos</h4><p>Utiliza un calibrador. Busca la sección más gruesa y mide la anchura máxima, evitando crecimientos extraños o anormales. El campo se expresa en milímetros.</p>
+    <h4>Perímetro de las amoladeras</h4><p>En cada amoladera, localiza el mayor perímetro y pasa la cinta sin adaptarla a las irregularidades. Evita crecimientos anómalos.</p>
+    <h4>Belleza y penalizaciones</h4><p>La belleza se observa por separado en cada colmillo y cada amoladera: color, curvatura, regularidad, superficie afilada y estado de las puntas. Las penalizaciones se reservan para superficie afilada insuficiente o desproporciones muy llamativas entre las cuatro piezas.</p>
+    <p class="guide-note">Referencia: ficha de valoración de jabalí de la Comisión Regional de Homologación de Trofeos de Caza de Castilla-La Mancha.</p>
+  </div></details>`,
+  montes: `<details class="guide-block" open><summary>Macho montés · cuernos y medrones</summary><div class="guide-content">
+    <h4>Longitud de los cuernos</h4><p>Desde la base del cuerno, sigue la quilla delantera hasta el vértice de la punta. No adaptes la cinta metálica a las rugosidades. Si la punta está roma o rota, llega hasta el punto más largo que permanezca.</p>
+    <h4>Perímetro basal</h4><p>Busca la sección más gruesa sobre cualquiera de los medrones del primer tercio y adapta la cinta a las rugosidades. Registra ambos lados.</p>
+    <h4>Envergadura</h4><p>Mide con corredera la máxima separación exterior entre los cuernos. No confundas esta medida con la separación interior.</p>
+    <h4>Medrones y edad</h4><p>Cuenta los medrones: cada uno equivale a un año según la ficha. El primero también forma la punta. Si están lisos o desgastados, compara ambos cuernos y utiliza como referencia un medrón claramente marcado; no fuerces un recuento dudoso.</p>
+    <h4>Curvatura y penalizaciones</h4><p>La curvatura se clasifica por los puntos de inflexión de la forma de lira. Observa por separado color, definición de los medrones, estado de las puntas y asimetría. Para los apartados de curvatura y penalización, la ficha admite incrementos de 0,25 puntos.</p>
+    <p class="guide-note">El baremo de macho montés puede depender de la zona de procedencia y de si el trofeo procede de una finca cerrada. La guía no determina por sí sola el baremo aplicable.</p>
+  </div></details>`,
+  gamo: `<details class="guide-block" open><summary>Gamo · cuernas y palas</summary><div class="guide-content">
+    <h4>Longitud de la cuerna</h4><p>Sigue la curvatura exterior desde el borde inferior externo de la roseta hasta la escotadura más alta de la pala. La cinta se apoya contra la cuerna a unos 3–4 cm de la roseta y sigue una trayectoria paralela al borde exterior de la pala.</p>
+    <h4>Luchaderas y palas</h4><p>La luchadera se mide por la cara anteroinferior desde su unión con la roseta hasta el extremo. La longitud de la pala va desde el inicio del ensanchamiento hasta la escotadura más alta, siguiendo la curvatura exterior. La ficha define el inicio del ensanchamiento mediante el perímetro de la estaca.</p>
+    <h4>Anchura de la pala</h4><p>Busca la zona de mayor extensión, sin contar puntas ni protuberancias. Mide el contorno completo adaptando la cinta a las irregularidades; la mitad de esa medida es la anchura que se registra.</p>
+    <h4>Rosetas y perímetros H1/H2</h4><p>En las rosetas, mide la sección más gruesa salvando las rugosidades. En H1 y H2, mide la sección más delgada de los tramos correspondientes. La ficha contempla reglas especiales si la pala nace muy baja o si falta la punta central.</p>
+    <h4>Peso y valoración</h4><p>Pesa las cuernas naturalmente unidas al cráneo, limpio y sin materia extraña. Para cráneo completo sin mandíbula inferior, la ficha indica deducir 0,25 kg. La belleza contempla color, puntas del borde posterior de las palas, regularidad, simetría y masa.</p>
+    <p class="guide-note">Las palas tienen criterios geométricos específicos. Si dudas sobre la escotadura más alta o el inicio del ensanchamiento, no improvises: consulta la ficha ilustrada.</p>
+  </div></details>`,
+  muflon: `<details class="guide-block" open><summary>Muflón · cuernos, tercios y anillos</summary><div class="guide-content">
+    <h4>Longitud de los cuernos</h4><p>Parte de la quilla inferior de la base de la funda y lleva la cinta por el centro de la curvatura exterior hasta el extremo del cuerno.</p>
+    <h4>Perímetros de los tres tercios</h4><p>Divide la longitud de cada cuerno en tres partes. En cada tercio busca la sección más gruesa y mide siguiendo el paralelo de los anillos. No coloques la cinta en un punto elegido solo porque resulte más cómodo.</p>
+    <h4>Envergadura y separación entre puntas</h4><p>La envergadura es la máxima separación exterior del trofeo y se mide con corredera. No es la distancia entre las puntas: son medidas diferentes y no deben intercambiarse.</p>
+    <h4>Curvatura, color y anillos</h4><p>La curvatura se mide con corredera en el punto donde el cuerno forma 90° con el borde del maxilar superior. El color se observa en el cuerno. Los anillos se valoran por separado en cada tercio y después se promedian.</p>
+    <h4>Penalizaciones</h4><p>Observa si los cuernos son asimétricos, se dirigen hacia dentro o presentan una curvatura demasiado cerrada. Para esta última se utiliza el cociente entre envergadura y separación entre puntas, ambas medidas con corredera.</p>
+    <p class="guide-note">La ficha también establece un criterio para cuernos demasiado abiertos: si el cociente de envergadura y separación entre puntas es inferior a 0,7, considera la cuerna atípica y no homologable.</p>
+  </div></details>`,
+  arrui: `<details class="guide-block" open><summary>Arruí · cuernos y mediciones por cuartos</summary><div class="guide-content">
+    <h4>Longitud de los cuernos</h4><p>Sigue la curvatura exterior desde el punto más bajo de la parte anterior de la funda hasta el extremo. No adaptes la cinta a las rugosidades. La ficha no tiene en cuenta las diferencias de longitud entre ambos cuernos.</p>
+    <h4>Perímetro de la base</h4><p>Mide perpendicularmente al eje del cuerno, sin incluir el borde. La sección debe formar una circunferencia, no una elipse.</p>
+    <h4>Perímetros por cuartos</h4><p>Divide en cuatro la longitud del cuerno más largo. Marca esos puntos en ambos cuernos y mide la sección correspondiente en cada marca: base, primer cuarto, segundo cuarto y tercer cuarto. No dividas cada cuerno por separado.</p>
+    <h4>Datos complementarios</h4><p>La ficha recoge también la máxima envergadura exterior y la máxima separación entre puntas como informaciones suplementarias. No las confundas entre sí.</p>
+    <p class="guide-note">Aviso: en Castilla-La Mancha el arruí figura como especie exótica objeto de control de poblaciones. Esta ficha sirve como referencia de medición; TROFEX ofrece una estimación orientativa y no una homologación oficial.</p>
+  </div></details>`
+};
+function renderMeasurementGuide() {
+  const key = $('species').value;
+  $('measurementGuide').innerHTML = MEASUREMENT_GUIDES.general + (MEASUREMENT_GUIDES[key] || '');
+}
+
 const $ = id => document.getElementById(id);
 let latestResult = null;
 const STORAGE_KEY = 'jh-trofeo-estimador-records-v1';
@@ -133,7 +200,7 @@ function calculateCiervo(values) {
   return { raw: measurements.subtotal, score: final.total, category: 'Estimación orientativa · no homologada', detail, measurements, final, values };
 }
 
-function renderFields(){const key=$('species').value,spec=SPECIES[key];if(key==='ciervo'){$('adjustmentGroup').hidden=true;renderCiervoFields();$('result').hidden=true;latestResult=null;return;}$('adjustmentGroup').hidden=true;$('dynamicFields').innerHTML=spec.fields.map(f=>{const cls='field-group'+(f.full?' full':'');if(f.type==='select')return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+'</label><select class="control" id="'+f.id+'" required>'+f.options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select><p class="hint">'+f.help+'</p></div>';return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+' ('+f.unit+')</label><input class="control" id="'+f.id+'" type="number" inputmode="decimal" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" required><p class="hint">'+f.help+'</p></div>';}).join('');$('result').hidden=true;latestResult=null;}
+function renderFields(){const key=$('species').value,spec=SPECIES[key];if(key==='ciervo'){$('adjustmentGroup').hidden=true;renderCiervoFields();renderMeasurementGuide();$('result').hidden=true;latestResult=null;return;}$('adjustmentGroup').hidden=true;$('dynamicFields').innerHTML=spec.fields.map(f=>{const cls='field-group'+(f.full?' full':'');if(f.type==='select')return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+'</label><select class="control" id="'+f.id+'" required>'+f.options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select><p class="hint">'+f.help+'</p></div>';return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+' ('+f.unit+')</label><input class="control" id="'+f.id+'" type="number" inputmode="decimal" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" required><p class="hint">'+f.help+'</p></div>';}).join('');renderMeasurementGuide();$('result').hidden=true;latestResult=null;}
 function readValues(){const spec=SPECIES[$('species').value],v={};for(const f of spec.fields){const el=$(f.id);if(!el||el.value.trim()==='')throw new Error('Completa «'+f.label+'».');const n=Number(el.value);if(!Number.isFinite(n)||n<f.min||n>f.max)throw new Error('Revisa «'+f.label+'».');if(Math.abs(n/f.step-Math.round(n/f.step))>1e-7)throw new Error('«'+f.label+'» debe respetar incrementos de '+f.step+'.');v[f.id]=n;}return v;}
 function calculate(event){event.preventDefault();try{if($('species').value==='ciervo'){const v=readCiervoValues(),c=calculateCiervo(v);latestResult={speciesKey:'ciervo',species:'Ciervo ibérico',values:v,raw:c.raw,adjustment:0,score:c.score,category:c.category,detail:c.detail,createdAt:new Date().toISOString()};$('resultSpecies').textContent='Ciervo ibérico';$('resultCategory').textContent=c.category;$('resultScore').innerHTML=c.score.toFixed(2).replace('.',',')+' <span>puntos estimados</span>';$('resultDetails').textContent=c.detail;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'nearest'});return;}const key=$('species').value,spec=SPECIES[key],v=readValues(),c=OTHER_SPECIES_ENGINE.calculate(key,v),detail=c.lines.join(' · ')+' | Subtotal '+c.subtotal.toFixed(2)+' · Belleza +'+c.beauty.toFixed(2)+' · Penalizaciones −'+c.penalties.toFixed(2)+' · Total '+c.total.toFixed(2)+' pts. '+c.warnings.join(' ');latestResult={speciesKey:key,species:spec.name,values:v,raw:c.subtotal,score:c.total,category:c.category,detail,breakdown:c,createdAt:new Date().toISOString()};$('resultSpecies').textContent=spec.name;$('resultCategory').textContent='Estimación orientativa · sin medalla';$('resultScore').innerHTML=c.total.toFixed(2).replace('.',',')+' <span>puntos estimados</span>';$('resultDetails').textContent=detail;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){window.alert(e.message);}}
 function getRecords() {
