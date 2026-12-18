@@ -53,3 +53,57 @@ footer{padding-bottom:20px}.species-panel{padding:18px}
 
 /* TROFEX brand accents */
 .topbar .brand-lockup strong{letter-spacing:.08em}.topbar .brand-lockup small{display:block;color:#ffb13b;font-size:.58rem;letter-spacing:.18em;font-weight:800}.primary-button{background:#101714;border:1px solid #ff8617;box-shadow:inset 0 -3px 0 #ff8617}.primary-button:focus-visible,.secondary-button:focus-visible{outline:3px solid #16cbbd;outline-offset:3px}.hero em{color:#e96e18}.species-card.is-selected{border-color:#ff8617;box-shadow:0 0 0 2px #ff861726,0 5px 16px #28382b12}
+
+/* TROFEX brand presentation — high visibility desktop + mobile */
+.topbar{
+  min-height:112px!important;
+  padding:12px max(18px,calc((100vw - 1120px)/2))!important;
+  background:#101714!important;
+  border-bottom:5px solid transparent!important;
+  border-image:linear-gradient(90deg,#16cbbd 0%,#ffd52e 48%,#ff8617 100%) 1!important;
+  box-shadow:0 8px 26px #10171435!important;
+}
+.brand-lockup{display:flex;align-items:center;min-width:0;gap:0!important}
+.brand-logo{
+  width:min(390px,44vw)!important;
+  height:92px!important;
+  flex:0 1 auto!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.offline-pill{
+  color:#fff!important;
+  border:1px solid #16cbbd!important;
+  background:#008d9130!important;
+  padding:8px 13px!important;
+  font-size:.78rem!important;
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 88% 12%,#ff86174d 0,transparent 36%),
+    radial-gradient(ellipse at 8% 92%,#16cbbd55 0,transparent 40%),
+    linear-gradient(118deg,#101714 0%,#172b27 48%,#203a31 100%)!important;
+  border:1px solid #16cbbd80!important;
+  border-top:5px solid #ff8617!important;
+  box-shadow:0 18px 42px #10171435!important;
+  padding:clamp(28px,5vw,58px)!important;
+}
+.hero:after{color:#ff86171a!important;font-size:clamp(13rem,30vw,22rem)!important;right:-20px!important;top:-70px!important}
+.hero .eyebrow{color:#ffd52e!important;font-size:.78rem!important;letter-spacing:.18em!important}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.8rem)!important;line-height:.98!important;max-width:780px!important}
+.hero h1 em{color:#ff9a27!important;text-shadow:0 2px 22px #ff861744!important}
+.hero>p:not(.eyebrow){font-size:clamp(1rem,1.5vw,1.18rem)!important;color:#f4f4ed!important;max-width:48ch!important}
+.hero-button{background:linear-gradient(100deg,#ffd52e,#ff8617)!important;color:#101714!important;border:0!important;box-shadow:0 7px 22px #ff861744!important;max-width:360px!important}
+.hero-meta{color:#f5eee0!important;font-size:.76rem!important}
+.home-section-head h2{color:#101714!important}
+@media(max-width:600px){
+ .topbar{min-height:84px!important;padding:8px 14px!important;gap:8px!important}
+ .brand-logo{width:min(270px,67vw)!important;height:66px!important}
+ .offline-pill{font-size:.65rem!important;padding:6px 8px!important}
+ .hero{padding:27px 20px 24px!important;border-radius:18px!important}
+ .hero h1{font-size:clamp(2.35rem,11vw,3.2rem)!important}
+ .hero:after{font-size:13rem!important;right:-48px!important;top:-35px!important}
+}
