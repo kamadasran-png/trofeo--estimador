@@ -1,5 +1,5 @@
-const CACHE_NAME = 'jh-trofeo-estimador-v7';
-const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './logo-pjhunters.png'];
+const CACHE_NAME = 'jh-trofeo-estimador-v8';
+const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './ciervo-engine.js', './manifest.webmanifest', './icon.svg', './logo-pjhunters.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
