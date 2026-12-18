@@ -107,3 +107,29 @@ footer{padding-bottom:20px}.species-panel{padding:18px}
  .hero h1{font-size:clamp(2.35rem,11vw,3.2rem)!important}
  .hero:after{font-size:13rem!important;right:-48px!important;top:-35px!important}
 }
+
+/* TROFEX app launch experience */
+.app-splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:32px 22px calc(32px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 42%,#18231f 0%,#080b09 62%,#030504 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.app-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.splash-brand{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:splashRise .9s cubic-bezier(.2,.8,.2,1) both}
+.splash-emblem{display:block;width:min(56vw,270px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 34px #ff8a1733);animation:splashGlow 2.4s ease-in-out infinite alternate}
+.splash-wordmark{margin-top:22px;font-size:clamp(3rem,12vw,5.1rem);line-height:.95;font-weight:950;letter-spacing:.11em;color:#f8f6ef;text-shadow:0 3px 24px #ffffff18}
+.splash-subtitle{margin-top:14px;font-size:clamp(.65rem,2.4vw,.88rem);font-weight:750;letter-spacing:.2em;color:#d9d6cb}
+.splash-loader{width:112px;height:3px;margin-top:34px;background:#ffffff20;border-radius:4px;overflow:hidden}
+.splash-loader span{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#16cbbd,#ffd52e,#ff8617);animation:splashProgress 1.35s ease-in-out infinite}
+.splash-footer{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));font-size:.62rem;font-weight:750;letter-spacing:.24em;color:#78837a}
+@keyframes splashRise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splashGlow{from{filter:drop-shadow(0 6px 22px #ff8a1722)}to{filter:drop-shadow(0 10px 34px #16cbbd44)}}
+@keyframes splashProgress{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.app-splash,.splash-brand,.splash-emblem,.splash-loader span{animation:none!important;transition:none!important}}
+.topbar{min-height:82px!important;background:#080d0a!important;border-bottom:3px solid transparent!important;border-image:linear-gradient(90deg,#16cbbd,#ffd52e,#ff8617) 1!important}
+.brand-logo{width:58px!important;height:58px!important;flex:0 0 58px!important;object-fit:contain!important;border:1px solid #ff8617!important;border-radius:15px!important;background:#080d0a!important}
+.brand-text strong{display:block;color:#fff;font-size:1.12rem;letter-spacing:.16em;font-weight:900}.brand-text small{display:block;color:#ffb33a;font-size:.58rem;letter-spacing:.2em;font-weight:800;margin-top:2px}
+.hero{background:radial-gradient(ellipse at 90% 8%,#ff861744 0,transparent 36%),radial-gradient(ellipse at 5% 95%,#16cbbd38 0,transparent 42%),linear-gradient(125deg,#0b100d,#152820 60%,#20372e)!important;border:1px solid #16cbbd55!important;border-top:4px solid #ff8617!important}
+.hero:after{content:"";position:absolute;right:-50px;bottom:-90px;width:250px;height:250px;border:1px solid #16cbbd55;border-radius:50%;box-shadow:0 0 0 18px #16cbbd0c,0 0 0 38px #ff86170c}
+.hero h1 em{color:#ff9b2e!important}
+.home-section-head{margin-top:32px}
+.bottom-nav{border-top:1px solid #16cbbd55!important}
+.bottom-nav button.active{color:#101714!important}
+.bottom-nav button.active span{color:#ff8617!important}
+@media(max-width:600px){.topbar{min-height:72px!important;padding:7px 14px!important}.brand-logo{width:50px!important;height:50px!important;flex-basis:50px!important}.splash-emblem{width:min(64vw,245px)}.splash-wordmark{margin-top:18px}}
