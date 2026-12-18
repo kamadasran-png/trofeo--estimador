@@ -282,6 +282,8 @@ $('recordsList').addEventListener('click', event => {
 function updateConnectionState() { $('connectionState').textContent = navigator.onLine ? 'En línea' : 'Sin conexión'; }
 window.addEventListener('online', updateConnectionState); window.addEventListener('offline', updateConnectionState);
 renderFields(); syncSpeciesCards(); renderRecords(); updateConnectionState();
+const splash = document.getElementById('appSplash');
+if (splash) { const dismissSplash = () => window.setTimeout(() => splash.classList.add('is-leaving'), 650); if (document.readyState === 'complete') dismissSplash(); else window.addEventListener('load', dismissSplash, {once:true}); }
 const initialMatch = location.hash.match(/^#especies\/(ciervo|jabali|montes|gamo|muflon|arrui)$/);
 if(initialMatch) openSpecies(initialMatch[1]); else if(location.hash==='#records') showView('records'); else if(location.hash==='#species') showView('species'); else showView('home');
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
