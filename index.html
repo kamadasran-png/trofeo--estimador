@@ -57,7 +57,7 @@
 
     <section id="speciesView" class="app-view" hidden>
       <div class="page-heading"><button class="back-link" type="button" data-go="home">← Inicio</button><p class="eyebrow">CATÁLOGO DE ESPECIES</p><h1>Elige tu trofeo</h1><p>Selecciona una especie para abrir su ficha, consultar la guía y registrar las medidas.</p></div>
-      <div id="speciesCards" class="species-grid" aria-label="Especies disponibles">
+      <div id="speciesCardsCatalog" class="species-grid" aria-label="Especies disponibles">
         <button class="species-card" type="button" data-species="ciervo" aria-label="Seleccionar ciervo">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red_deer_stag.jpg?width=800" alt="Ciervo macho con cuerna" loading="eager">
           <span>Ciervo</span><small>Cuerna</small>
@@ -89,6 +89,7 @@
       <button class="back-link" type="button" data-go="species">← Todas las especies</button>
       <div class="detail-heading"><p class="eyebrow">FICHA DE MEDICIÓN</p><h1 id="detailSpeciesName">Ciervo</h1><p id="detailSpeciesIntro">Mediciones, consejos y estimación.</p></div>
       <section class="panel species-panel">
+        <select id="species" class="control" hidden aria-label="Especie seleccionada"><option value="ciervo">Ciervo</option><option value="jabali">Jabalí</option><option value="montes">Macho montés</option><option value="gamo">Gamo</option><option value="muflon">Muflón</option><option value="arrui">Arruí</option></select>
         <form id="estimatorForm" novalidate>
           <div id="dynamicFields" class="fields"></div>
           <section id="measurementGuide" class="measurement-guide" aria-label="Guía de mediciones"></section>
