@@ -8,7 +8,7 @@ TROFEX es una herramienta de medición y estimación orientativa de trofeos de c
 - Blanco cálido: #F7F5ED
 - Naranja: #FF8617
 - Amarillo: #FFD52E
-- Turquesa: #16CBB D (referencia visual; usar #16CBBD sin espacio)
+- Turquesa: #16CBBD
 - Turquesa oscuro: #008D91
 
 ## Versiones
