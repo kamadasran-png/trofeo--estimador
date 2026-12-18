@@ -1,41 +1,46 @@
-# Trofeo Estimador — Peña Jabalí Hunters (MVP 0.1)
+# Trofeo Estimador — Peña Jabalí Hunters
 
-PWA estática en español para estimación orientativa de ciervo, jabalí y macho montés.
+PWA estática en español para estimaciones orientativas de trofeos de caza mayor.
 
 ## Ejecutar localmente
 
-Los service workers no funcionan desde `file://`. Para probar la app, sirve la carpeta con un servidor HTTP local, por ejemplo:
+Los service workers no funcionan desde `file://`. Para probar la app, sirve la carpeta con un servidor HTTP local:
 
 ```bash
 python -m http.server 8000
 ```
 
-Después abre `http://localhost:8000` en el navegador.
+Abre después `http://localhost:8000`.
 
-## Publicar en GitHub Pages
+## Publicación
 
-1. Crea un repositorio independiente, por ejemplo `trofeo-estimador`.
-2. Sube el contenido de esta carpeta a la raíz del repositorio.
-3. En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
-4. Espera a que termine el despliegue y abre la URL publicada por GitHub.
-5. En Android, abre esa URL en Chrome y selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**.
+La aplicación se publica mediante GitHub Pages desde la rama `main`. El service worker precarga el motor de ciervo y los recursos de la aplicación para su uso offline tras la primera visita online.
 
-## Alcance actual
+## Alcance
 
-- Cálculo local para tres especies.
-- Ajuste experimental seleccionable de 0 %, 1,5 % o 2 %.
-- Fichas guardadas en `localStorage` y exportación JSON.
-- Service worker para caché básica offline tras la primera visita online.
-- Sin servidor, cuentas, pagos, sincronización ni captura de fotos en esta iteración.
+- **Ciervo ibérico:** motor de cálculo específico, con mediciones separadas por cuerna, factores de valoración, correcciones de peso según preparación del cráneo, envergadura interior, puntas computables, corona y valoración manual de belleza y penalizaciones.
+- **Otras cinco especies:** mantienen sus formularios y cálculos experimentales anteriores; no se han modificado sus fórmulas.
+- Historial local mediante `localStorage` y exportación JSON.
+- Sin servidor, cuentas ni sincronización.
+
+## Motor del ciervo
+
+El código está separado en `ciervo-engine.js`. El formulario específico se construye desde `app.js`.
+
+La valoración de corona registra por separado las longitudes de las puntas de ambas coronas y calcula el recuento por clases. La puntuación se introduce manualmente consultando la tabla del manual técnico, ya que requiere cruzar el total de puntas con las clases de longitud y valorar la simetría/estética.
+
+La aplicación bloquea el cálculo si falta una punta central, porque la medición especial de los subtramos no está implementada en esta versión.
+
+## Pruebas
+
+Con Node.js instalado:
+
+```bash
+node ciervo-engine.test.js
+```
 
 ## Aviso técnico
 
-Las fórmulas y los umbrales son los valores simplificados facilitados para el prototipo. No se han validado contra el CIC ni contra una muestra de trofeos homologados. Las categorías mostradas son orientativas, no homologaciones. El ajuste por preparación es experimental y debe validarse antes de cualquier uso comercial.
+El resultado del ciervo es una **estimación orientativa**, no una homologación CIC ni una homologación oficial española. La tabla de corona se consulta manualmente. La aplicación no asigna automáticamente una medalla oficial. Para homologar un trofeo debe intervenir un evaluador homologador acreditado.
 
-## Próximas tareas
-
-1. Contrastar resultados con una muestra real de trofeos y registrar el error de estimación.
-2. Revisar rangos de entrada con un especialista por especie.
-3. Añadir guías visuales originales de medición y fotografías a cada ficha.
-4. Probar instalación y funcionamiento offline en Android real.
-5. Antes de comercializar, definir privacidad, exportación/borrado de datos, soporte y política de versiones.
+Las demás especies continúan mostrando índices experimentales y no deben interpretarse como puntuaciones oficiales.
