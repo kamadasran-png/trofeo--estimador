@@ -17,3 +17,7 @@
 .guide-content ul{padding-left:19px;margin:6px 0}
 .guide-content li{margin:7px 0}
 .guide-note{border-left:3px solid var(--gold);padding:9px 11px;background:#f2eee3;border-radius:0 7px 7px 0;color:#665a3e;font-size:.8rem;margin-top:12px!important}
+
+.measurement-figure{margin:10px 0 16px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#faf9f4}
+.measurement-figure img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain}
+.measurement-figure figcaption{font-size:.72rem;line-height:1.4;color:var(--muted);padding:6px 5px 2px}

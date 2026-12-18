@@ -35,7 +35,7 @@ const MEASUREMENT_GUIDES = {
     </ul>
     <p class="guide-note">Esta guía facilita la toma de datos. No acredita una homologación ni sustituye la revisión de un evaluador homologador.</p>
   </div></details>`,
-  ciervo: `<details class="guide-block" open><summary>Ciervo · cómo tomar las medidas</summary><div class="guide-content">
+  ciervo: `<details class="guide-block" open><summary>Ciervo · cómo tomar las medidas</summary><div class="guide-content"><figure class="measurement-figure"><img src="./guides/ciervo.svg" alt="Esquema técnico orientativo de medición del ciervo" loading="lazy"><figcaption>Esquema didáctico simplificado. Consulta el texto y la ficha técnica para el punto exacto de medición.</figcaption></figure>
     <h4>Longitud de las cuernas</h4><p>Apoya la cinta en el borde inferior externo de la roseta y sigue la curvatura exterior hasta el extremo de la punta de la corona que dé mayor longitud. Presiona la cinta contra la cuerna a unos 3–4 cm de la roseta e intenta no cambiar de dirección.</p>
     <h4>Luchaderas y puntas centrales</h4><p>La luchadera se mide por la cara anteroinferior desde su unión con la roseta hasta el extremo. La punta central se mide también por la cara anteroinferior, desde la bisectriz del ángulo que forma con la cuerna hasta el extremo. Si termina en horquilla, se toma la punta más larga.</p>
     <h4>Rosetas y perímetros H1/H2</h4><p>En cada roseta, busca la sección de mayor grosor y no adaptes la cinta a las rugosidades. Para H1 y H2, localiza los tramos indicados en el formulario y mide la sección más delgada de cada tramo, sin dejarte llevar por otras puntas.</p>
@@ -44,14 +44,14 @@ const MEASUREMENT_GUIDES = {
     <h4>Belleza y penalizaciones</h4><p>Color, perlado y calidad de puntas se valoran visualmente. Las segundas luchaderas se miden con el mismo criterio que las puntas centrales y se valoran individualmente. No asignes penalizaciones por intuición: consulta los defectos descritos en la ficha.</p>
     <p class="guide-note">Referencia: ficha de valoración de ciervo de la Comisión Regional de Homologación de Trofeos de Caza de Castilla-La Mancha.</p>
   </div></details>`,
-  jabali: `<details class="guide-block" open><summary>Jabalí · colmillos y amoladeras</summary><div class="guide-content">
+  jabali: `<details class="guide-block" open><summary>Jabalí · colmillos y amoladeras</summary><div class="guide-content"><figure class="measurement-figure"><img src="./guides/jabali.svg" alt="Esquema técnico orientativo de medición del jabali" loading="lazy"><figcaption>Esquema didáctico simplificado. Consulta el texto y la ficha técnica para el punto exacto de medición.</figcaption></figure>
     <h4>Longitud de los colmillos inferiores</h4><p>Sigue la curvatura exterior desde la raíz hasta el extremo. Si el colmillo no puede separarse de la cantonera, comienza en el borde de la cantonera junto al colmillo.</p>
     <h4>Anchura de los colmillos</h4><p>Utiliza un calibrador. Busca la sección más gruesa y mide la anchura máxima, evitando crecimientos extraños o anormales. El campo se expresa en milímetros.</p>
     <h4>Perímetro de las amoladeras</h4><p>En cada amoladera, localiza el mayor perímetro y pasa la cinta sin adaptarla a las irregularidades. Evita crecimientos anómalos.</p>
     <h4>Belleza y penalizaciones</h4><p>La belleza se observa por separado en cada colmillo y cada amoladera: color, curvatura, regularidad, superficie afilada y estado de las puntas. Las penalizaciones se reservan para superficie afilada insuficiente o desproporciones muy llamativas entre las cuatro piezas.</p>
     <p class="guide-note">Referencia: ficha de valoración de jabalí de la Comisión Regional de Homologación de Trofeos de Caza de Castilla-La Mancha.</p>
   </div></details>`,
-  montes: `<details class="guide-block" open><summary>Macho montés · cuernos y medrones</summary><div class="guide-content">
+  montes: `<details class="guide-block" open><summary>Macho montés · cuernos y medrones</summary><div class="guide-content"><figure class="measurement-figure"><img src="./guides/montes.svg" alt="Esquema técnico orientativo de medición del montes" loading="lazy"><figcaption>Esquema didáctico simplificado. Consulta el texto y la ficha técnica para el punto exacto de medición.</figcaption></figure>
     <h4>Longitud de los cuernos</h4><p>Desde la base del cuerno, sigue la quilla delantera hasta el vértice de la punta. No adaptes la cinta metálica a las rugosidades. Si la punta está roma o rota, llega hasta el punto más largo que permanezca.</p>
     <h4>Perímetro basal</h4><p>Busca la sección más gruesa sobre cualquiera de los medrones del primer tercio y adapta la cinta a las rugosidades. Registra ambos lados.</p>
     <h4>Envergadura</h4><p>Mide con corredera la máxima separación exterior entre los cuernos. No confundas esta medida con la separación interior.</p>
@@ -59,7 +59,7 @@ const MEASUREMENT_GUIDES = {
     <h4>Curvatura y penalizaciones</h4><p>La curvatura se clasifica por los puntos de inflexión de la forma de lira. Observa por separado color, definición de los medrones, estado de las puntas y asimetría. Para los apartados de curvatura y penalización, la ficha admite incrementos de 0,25 puntos.</p>
     <p class="guide-note">El baremo de macho montés puede depender de la zona de procedencia y de si el trofeo procede de una finca cerrada. La guía no determina por sí sola el baremo aplicable.</p>
   </div></details>`,
-  gamo: `<details class="guide-block" open><summary>Gamo · cuernas y palas</summary><div class="guide-content">
+  gamo: `<details class="guide-block" open><summary>Gamo · cuernas y palas</summary><div class="guide-content"><figure class="measurement-figure"><img src="./guides/gamo.svg" alt="Esquema técnico orientativo de medición del gamo" loading="lazy"><figcaption>Esquema didáctico simplificado. Consulta el texto y la ficha técnica para el punto exacto de medición.</figcaption></figure>
     <h4>Longitud de la cuerna</h4><p>Sigue la curvatura exterior desde el borde inferior externo de la roseta hasta la escotadura más alta de la pala. La cinta se apoya contra la cuerna a unos 3–4 cm de la roseta y sigue una trayectoria paralela al borde exterior de la pala.</p>
     <h4>Luchaderas y palas</h4><p>La luchadera se mide por la cara anteroinferior desde su unión con la roseta hasta el extremo. La longitud de la pala va desde el inicio del ensanchamiento hasta la escotadura más alta, siguiendo la curvatura exterior. La ficha define el inicio del ensanchamiento mediante el perímetro de la estaca.</p>
     <h4>Anchura de la pala</h4><p>Busca la zona de mayor extensión, sin contar puntas ni protuberancias. Mide el contorno completo adaptando la cinta a las irregularidades; la mitad de esa medida es la anchura que se registra.</p>
@@ -67,7 +67,7 @@ const MEASUREMENT_GUIDES = {
     <h4>Peso y valoración</h4><p>Pesa las cuernas naturalmente unidas al cráneo, limpio y sin materia extraña. Para cráneo completo sin mandíbula inferior, la ficha indica deducir 0,25 kg. La belleza contempla color, puntas del borde posterior de las palas, regularidad, simetría y masa.</p>
     <p class="guide-note">Las palas tienen criterios geométricos específicos. Si dudas sobre la escotadura más alta o el inicio del ensanchamiento, no improvises: consulta la ficha ilustrada.</p>
   </div></details>`,
-  muflon: `<details class="guide-block" open><summary>Muflón · cuernos, tercios y anillos</summary><div class="guide-content">
+  muflon: `<details class="guide-block" open><summary>Muflón · cuernos, tercios y anillos</summary><div class="guide-content"><figure class="measurement-figure"><img src="./guides/muflon.svg" alt="Esquema técnico orientativo de medición del muflon" loading="lazy"><figcaption>Esquema didáctico simplificado. Consulta el texto y la ficha técnica para el punto exacto de medición.</figcaption></figure>
     <h4>Longitud de los cuernos</h4><p>Parte de la quilla inferior de la base de la funda y lleva la cinta por el centro de la curvatura exterior hasta el extremo del cuerno.</p>
     <h4>Perímetros de los tres tercios</h4><p>Divide la longitud de cada cuerno en tres partes. En cada tercio busca la sección más gruesa y mide siguiendo el paralelo de los anillos. No coloques la cinta en un punto elegido solo porque resulte más cómodo.</p>
     <h4>Envergadura y separación entre puntas</h4><p>La envergadura es la máxima separación exterior del trofeo y se mide con corredera. No es la distancia entre las puntas: son medidas diferentes y no deben intercambiarse.</p>
@@ -75,7 +75,7 @@ const MEASUREMENT_GUIDES = {
     <h4>Penalizaciones</h4><p>Observa si los cuernos son asimétricos, se dirigen hacia dentro o presentan una curvatura demasiado cerrada. Para esta última se utiliza el cociente entre envergadura y separación entre puntas, ambas medidas con corredera.</p>
     <p class="guide-note">La ficha también establece un criterio para cuernos demasiado abiertos: si el cociente de envergadura y separación entre puntas es inferior a 0,7, considera la cuerna atípica y no homologable.</p>
   </div></details>`,
-  arrui: `<details class="guide-block" open><summary>Arruí · cuernos y mediciones por cuartos</summary><div class="guide-content">
+  arrui: `<details class="guide-block" open><summary>Arruí · cuernos y mediciones por cuartos</summary><div class="guide-content"><figure class="measurement-figure"><img src="./guides/arrui.svg" alt="Esquema técnico orientativo de medición del arrui" loading="lazy"><figcaption>Esquema didáctico simplificado. Consulta el texto y la ficha técnica para el punto exacto de medición.</figcaption></figure>
     <h4>Longitud de los cuernos</h4><p>Sigue la curvatura exterior desde el punto más bajo de la parte anterior de la funda hasta el extremo. No adaptes la cinta a las rugosidades. La ficha no tiene en cuenta las diferencias de longitud entre ambos cuernos.</p>
     <h4>Perímetro de la base</h4><p>Mide perpendicularmente al eje del cuerno, sin incluir el borde. La sección debe formar una circunferencia, no una elipse.</p>
     <h4>Perímetros por cuartos</h4><p>Divide en cuatro la longitud del cuerno más largo. Marca esos puntos en ambos cuernos y mide la sección correspondiente en cada marca: base, primer cuarto, segundo cuarto y tercer cuarto. No dividas cada cuerno por separado.</p>
