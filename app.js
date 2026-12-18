@@ -161,7 +161,7 @@ function renderCiervoFields() {
 function parseTineInput(id) {
   const raw = $(id).value.trim();
   if (!raw) return [];
-  return raw.split(';').map(x => Number(x.trim().replace(',', '.'))).filter(x => Number.isFinite(x));
+  const parts = raw.split(';').map(x => x.trim()).filter(Boolean);\n  const values = parts.map(x => Number(x.replace(',', '.')));\n  if (values.some(x => !Number.isFinite(x) || x < 0 || x > 100)) throw new Error('Revisa las longitudes de la corona: separa las medidas con punto y coma.');\n  return values;
 }
 function readCiervoValues() {
   const ids = ['lengthL','lengthR','browL','browR','bezL','bezR','burrL','burrR','h1L','h1R','h2L','h2R','rawWeight','points','spreadInside','crownScore','colour','pearling','tineQuality','secondBrowTines','penalties'];
