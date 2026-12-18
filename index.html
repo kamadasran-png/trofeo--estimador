@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#263b2d">
-  <meta name="description" content="Estimación orientativa de trofeos de ciervo ibérico y estimaciones experimentales de otras especies. Funciona sin conexión tras la primera carga.">
+  <meta name="description" content="Estimación orientativa de trofeos de ciervo ibérico y estimaciones orientativas de otras especies. Funciona sin conexión tras la primera carga.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -45,7 +45,7 @@
         </button>
         <button class="species-card" type="button" data-species="muflon" aria-label="Seleccionar muflón">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mufl%C3%B3n.jpg?width=800" alt="Muflón europeo" loading="lazy">
-          <span>Muflón</span><small>Ficha experimental</small>
+          <span>Muflón</span><small>Cuernos</small>
         </button>
         <button class="species-card" type="button" data-species="gamo" aria-label="Seleccionar gamo">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallow_Deer_%2846642098774%29.jpg?width=800" alt="Gamo macho con palas" loading="lazy">
@@ -61,22 +61,14 @@
         <option value="ciervo">Ciervo</option>
         <option value="jabali">Jabalí</option>
         <option value="montes">Macho montés</option>
-        <option value="muflon">Muflón (ficha experimental)</option>
-        <option value="gamo">Gamo (ficha experimental)</option>
-        <option value="arrui">Arruí (ficha experimental)</option>
+        <option value="muflon">Muflón</option>
+        <option value="gamo">Gamo</option>
+        <option value="arrui">Arruí</option>
       </select>
 
       <form id="estimatorForm" novalidate>
         <div id="dynamicFields" class="fields"></div>
-        <div class="field-group" id="adjustmentGroup">
-          <label class="field-label" for="adjustment">Ajuste provisional por preparación</label>
-          <select id="adjustment" class="control">
-            <option value="0">Sin ajuste (0 %)</option>
-            <option value="1.5" selected>Aplicar ajuste experimental del 1,5 %</option>
-            <option value="2">Aplicar ajuste experimental del 2 %</option>
-          </select>
-          <p class="hint">Este ajuste no está validado científicamente ni reproduce una corrección oficial del CIC. Puedes dejarlo en 0 %.</p>
-        </div>
+        <div id="adjustmentGroup" hidden></div>
         <button class="primary-button" type="submit">Calcular estimación</button>
       </form>
     </section>
@@ -85,7 +77,7 @@
       <div class="result-head"><div><p class="eyebrow">RESULTADO ORIENTATIVO</p><h2 id="resultSpecies">Ciervo</h2></div><span class="medal" id="resultCategory">—</span></div>
       <p class="score" id="resultScore">— <span>puntos estimados</span></p>
       <p id="resultDetails" class="result-details"></p>
-      <p class="result-warning">Estimación experimental no oficial. No constituye una homologación CIC ni sustituye la medición realizada por un evaluador homologador. El módulo de ciervo aplica reglas de medición orientativas basadas en el manual técnico; la homologación oficial corresponde a un evaluador homologador. En muflón se muestra un índice experimental por suma simple de medidas, no una puntuación CIC. En ciervo, jabalí, gamo, muflón y arruí, los índices también son experimentales y no equivalen a una puntuación oficial.</p>
+      <p class="result-warning">Estimación orientativa no oficial. No constituye una homologación CIC ni sustituye la medición realizada por un evaluador homologador. El módulo de ciervo aplica reglas de medición orientativas basadas en el manual técnico; la homologación oficial corresponde a un evaluador homologador. Las cinco especies restantes emplean cálculos orientativos y no constituyen homologación oficial ni asignan medallas.</p>
       <button id="saveRecord" class="secondary-button" type="button">Guardar ficha en este dispositivo</button>
     </section>
 
@@ -98,6 +90,8 @@
     <details class="guide panel"><summary>Cómo medir para obtener una estimación útil</summary><ul><li>Utiliza centímetros y milímetros según indique cada campo.</li><li>Si una medida es aproximada, tenlo en cuenta al interpretar el resultado.</li><li>Cuenta únicamente las puntas siguiendo el criterio provisional que hayas decidido usar.</li><li>Las guías ilustradas y la validación con trofeos medidos se incorporarán en la siguiente iteración.</li></ul></details>
   </main>
   <footer><p>Peña Jabalí Hunters · Prototipo privado de pruebas</p><p>Sin conexión tras la primera carga · Datos almacenados localmente</p></footer>
-  <script src="ciervo-engine.js" defer></script>\n  <script src="app.js" defer></script>
+  <script src="ciervo-engine.js" defer></script>
+  <script src="other-species-engine.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

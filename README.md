@@ -14,12 +14,12 @@ Abre después `http://localhost:8000`.
 
 ## Publicación
 
-La aplicación se publica mediante GitHub Pages desde la rama `main`. El service worker precarga el motor de ciervo y los recursos de la aplicación para su uso offline tras la primera visita online.
+La aplicación se publica mediante GitHub Pages desde la rama `main`. El service worker precarga los motores de ciervo y de las otras cinco especies y los recursos de la aplicación para su uso offline tras la primera visita online.
 
 ## Alcance
 
 - **Ciervo ibérico:** motor de cálculo específico, con mediciones separadas por cuerna, factores de valoración, correcciones de peso según preparación del cráneo, envergadura interior, puntas computables, corona y valoración manual de belleza y penalizaciones.
-- **Otras cinco especies:** mantienen sus formularios y cálculos experimentales anteriores; no se han modificado sus fórmulas.
+- **Jabalí, macho montés, gamo, muflón y arruí:** motores independientes con desglose de medidas, belleza y penalizaciones, basados en las fichas regionales consultadas.
 - Historial local mediante `localStorage` y exportación JSON.
 - Sin servidor, cuentas ni sincronización.
 
@@ -43,7 +43,7 @@ node ciervo-engine.test.js
 
 El resultado del ciervo es una **estimación orientativa**, no una homologación CIC ni una homologación oficial española. La tabla de corona se consulta manualmente. La aplicación no asigna automáticamente una medalla oficial. Para homologar un trofeo debe intervenir un evaluador homologador acreditado.
 
-Las demás especies continúan mostrando índices experimentales y no deben interpretarse como puntuaciones oficiales.
+Las cinco especies restantes ofrecen cálculos orientativos; las valoraciones visuales son manuales y no equivalen a homologación oficial ni asignan medallas.
 
 
 ### Nomenclatura de perímetros y segundas luchaderas
