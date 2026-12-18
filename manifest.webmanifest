@@ -1,14 +1,19 @@
 {
   "name": "TROFEX | Peña Jabalí Hunters",
   "short_name": "TROFEX",
-  "description": "Herramienta de campo para la medición y estimación orientativa de trofeos de caza mayor.",
+  "description": "Medición y estimación orientativa de trofeos de caza mayor.",
   "icons": [
-    { "src": "logo-pjhunters.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "logo-trofex.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ],
   "lang": "es-ES",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f1e8",
-  "theme_color": "#263b2d"
+  "background_color": "#f3f2eb",
+  "theme_color": "#17251d"
 }

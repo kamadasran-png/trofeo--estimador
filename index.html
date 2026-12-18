@@ -3,33 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#263b2d">
-  <meta name="description" content="TROFEX: herramienta de campo para la medición y estimación orientativa de trofeos de caza mayor. Funciona sin conexión tras la primera carga.">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="TROFEX: medición y estimación orientativa de trofeos de caza mayor.">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="logo-trofex.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>TROFEX | Medición y valoración de trofeos</title>
+  <title>TROFEX · Medición de trofeos</title>
 </head>
 <body>
   <header class="topbar">
-    <img class="brand-logo" src="logo-pjhunters.png" alt="Logotipo oficial de Peña Jabalí Hunters" width="56" height="56">
-    <div><p class="eyebrow">PEÑA JABALÍ HUNTERS</p><h1>TROFEX</h1></div>
+    <a class="brand-lockup" href="#inicio" aria-label="TROFEX, inicio"><img class="brand-logo" src="logo-trofex.svg" alt="TROFEX" width="48" height="48"><span><strong>TROFEX</strong><small>FIELD TOOL</small></span></a>
     <span class="offline-pill" id="connectionState">Preparando…</span>
   </header>
-
   <main>
-    <section class="intro">
-      <p class="eyebrow">MEDICIÓN Y VALORACIÓN ORIENTATIVA · VERSIÓN EN DESARROLLO</p>
-      <h2>Una primera estimación,<br>en unos segundos.</h2>
-      <p>Introduce las medidas visibles del trofeo y obtén una estimación orientativa. No sustituye la homologación oficial.</p>
-    </section>
-
-    <section class="panel species-panel" aria-labelledby="speciesHeading">
-      <div class="species-heading">
-        <p class="eyebrow">ELIGE TU TROFEO</p>
-        <label class="field-label" id="speciesHeading">1. Selecciona la especie</label>
-        <p class="hint">Pulsa sobre una imagen para abrir su ficha de medidas.</p>
+    <section id="homeView" class="app-view home-view">
+      <div class="hero">
+        <p class="eyebrow">PEÑA JABALÍ HUNTERS PRESENTA</p>
+        <h1>Conoce tu trofeo.<br><em>Mide con criterio.</em></h1>
+        <p>Herramienta de campo para medir y obtener una estimación orientativa de trofeos de caza mayor.</p>
+        <button class="primary-button hero-button" type="button" data-go="species">Elegir especie <span>→</span></button>
+        <div class="hero-meta"><span>06 especies</span><i></i><span>Guías prácticas</span><i></i><span>Historial local</span></div>
       </div>
+      <div class="home-section-head"><div><p class="eyebrow">EMPIEZA AQUÍ</p><h2>¿Qué trofeo vas a medir?</h2></div><button class="text-button" type="button" data-go="species">Ver todas →</button></div>
       <div id="speciesCards" class="species-grid" aria-label="Especies disponibles">
         <button class="species-card" type="button" data-species="ciervo" aria-label="Seleccionar ciervo">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red_deer_stag.jpg?width=800" alt="Ciervo macho con cuerna" loading="eager">
@@ -56,40 +51,75 @@
           <span>Arruí</span><small>Cuernos</small>
         </button>
       </div>
-      <label class="field-label species-fallback-label" for="species">Selección alternativa</label>
-      <select id="species" class="control species-fallback">
-        <option value="ciervo">Ciervo</option>
-        <option value="jabali">Jabalí</option>
-        <option value="montes">Macho montés</option>
-        <option value="muflon">Muflón</option>
-        <option value="gamo">Gamo</option>
-        <option value="arrui">Arruí</option>
-      </select>
-
-      <form id="estimatorForm" novalidate>
-        <div id="dynamicFields" class="fields"></div>
-        <section id="measurementGuide" class="measurement-guide" aria-label="Guía de mediciones"></section>
-        <div id="adjustmentGroup" hidden></div>
-        <button class="primary-button" type="submit">Calcular estimación</button>
-      </form>
+      <button class="record-shortcut" type="button" data-go="records"><span class="shortcut-icon">▤</span><span><b>Mis fichas</b><small>Consulta y organiza tus mediciones guardadas</small></span><strong>→</strong></button>
+      <p class="home-disclaimer">TROFEX ofrece estimaciones orientativas. No sustituye una homologación oficial ni la valoración de un evaluador homologador.</p>
     </section>
 
-    <section id="result" class="result-panel" aria-live="polite" hidden>
-      <div class="result-head"><div><p class="eyebrow">RESULTADO ORIENTATIVO</p><h2 id="resultSpecies">Ciervo</h2></div><span class="medal" id="resultCategory">—</span></div>
-      <p class="score" id="resultScore">— <span>puntos estimados</span></p>
-      <p id="resultDetails" class="result-details"></p>
-      <p class="result-warning">Estimación orientativa no oficial. No constituye una homologación CIC ni sustituye la medición realizada por un evaluador homologador. El módulo de ciervo aplica reglas de medición orientativas basadas en el manual técnico; la homologación oficial corresponde a un evaluador homologador. Las cinco especies restantes emplean cálculos orientativos y no constituyen homologación oficial ni asignan medallas.</p>
-      <button id="saveRecord" class="secondary-button" type="button">Guardar ficha en este dispositivo</button>
+    <section id="speciesView" class="app-view" hidden>
+      <div class="page-heading"><button class="back-link" type="button" data-go="home">← Inicio</button><p class="eyebrow">CATÁLOGO DE ESPECIES</p><h1>Elige tu trofeo</h1><p>Selecciona una especie para abrir su ficha, consultar la guía y registrar las medidas.</p></div>
+      <div id="speciesCards" class="species-grid" aria-label="Especies disponibles">
+        <button class="species-card" type="button" data-species="ciervo" aria-label="Seleccionar ciervo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red_deer_stag.jpg?width=800" alt="Ciervo macho con cuerna" loading="eager">
+          <span>Ciervo</span><small>Cuerna</small>
+        </button>
+        <button class="species-card" type="button" data-species="jabali" aria-label="Seleccionar jabalí">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wild_boar_%28Sus_scrofa%29.jpg?width=800" alt="Jabalí en su entorno natural" loading="lazy">
+          <span>Jabalí</span><small>Colmillos</small>
+        </button>
+        <button class="species-card" type="button" data-species="montes" aria-label="Seleccionar macho montés">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iberian.ibex.jpg?width=800" alt="Macho montés con cuernos curvados" loading="lazy">
+          <span>Macho montés</span><small>Cuernos</small>
+        </button>
+        <button class="species-card" type="button" data-species="muflon" aria-label="Seleccionar muflón">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mufl%C3%B3n.jpg?width=800" alt="Muflón europeo" loading="lazy">
+          <span>Muflón</span><small>Cuernos</small>
+        </button>
+        <button class="species-card" type="button" data-species="gamo" aria-label="Seleccionar gamo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallow_Deer_%2846642098774%29.jpg?width=800" alt="Gamo macho con palas" loading="lazy">
+          <span>Gamo</span><small>Palas</small>
+        </button>
+        <button class="species-card" type="button" data-species="arrui" aria-label="Seleccionar arruí">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aoudad_%28ammotragus_lervia%29.jpg?width=800" alt="Arruí macho" loading="lazy">
+          <span>Arruí</span><small>Cuernos</small>
+        </button>
+      </div>
     </section>
 
-    <section class="panel records-panel">
-      <div class="section-title-row"><div><p class="eyebrow">HISTORIAL LOCAL</p><h2>Mis fichas</h2></div><button id="exportRecords" class="text-button" type="button">Exportar JSON</button></div>
-      <p class="hint">Las fichas se guardan únicamente en este dispositivo. Borrar los datos del navegador puede eliminarlas.</p>
-      <div id="recordsList" class="records-list"><p class="empty-state">Todavía no has guardado ninguna ficha.</p></div>
+    <section id="detailView" class="app-view" hidden>
+      <button class="back-link" type="button" data-go="species">← Todas las especies</button>
+      <div class="detail-heading"><p class="eyebrow">FICHA DE MEDICIÓN</p><h1 id="detailSpeciesName">Ciervo</h1><p id="detailSpeciesIntro">Mediciones, consejos y estimación.</p></div>
+      <section class="panel species-panel">
+        <form id="estimatorForm" novalidate>
+          <div id="dynamicFields" class="fields"></div>
+          <section id="measurementGuide" class="measurement-guide" aria-label="Guía de mediciones"></section>
+          <div id="adjustmentGroup" hidden></div>
+          <button class="primary-button" type="submit">Calcular estimación <span>→</span></button>
+        </form>
+      </section>
+      <section id="result" class="result-panel" aria-live="polite" hidden>
+        <div class="result-head"><div><p class="eyebrow">RESULTADO ORIENTATIVO</p><h2 id="resultSpecies">Ciervo</h2></div><span class="medal" id="resultCategory">—</span></div>
+        <p class="score" id="resultScore">— <span>puntos estimados</span></p>
+        <p id="resultDetails" class="result-details"></p>
+        <p class="result-warning">Estimación orientativa no oficial. No constituye una homologación CIC ni sustituye la medición de un evaluador homologador. En arruí, el resultado es informativo y no una homologación oficial.</p>
+        <button id="saveRecord" class="secondary-button" type="button">Guardar ficha en este dispositivo</button>
+      </section>
     </section>
 
+    <section id="recordsView" class="app-view" hidden>
+      <div class="page-heading"><p class="eyebrow">TU ACTIVIDAD</p><h1>Mis fichas</h1><p>Mediciones guardadas en este dispositivo.</p></div>
+      <section class="panel records-panel">
+        <div class="section-title-row"><div><p class="eyebrow">HISTORIAL LOCAL</p><h2>Mis registros</h2></div><button id="exportRecords" class="text-button" type="button">Exportar JSON</button></div>
+        <p class="hint">Las fichas se guardan únicamente en este dispositivo. Borrar los datos del navegador puede eliminarlas.</p>
+        <div id="recordsList" class="records-list"><p class="empty-state">Todavía no has guardado ninguna ficha.</p></div>
+      </section>
+    </section>
   </main>
-  <footer><p>TROFEX · Peña Jabalí Hunters</p><p>Medición y valoración orientativa · Sin conexión tras la primera carga · Datos almacenados localmente</p></footer>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" data-nav="home" class="active"><span>⌂</span><small>Inicio</small></button>
+    <button type="button" data-nav="species"><span>♧</span><small>Especies</small></button>
+    <button type="button" data-nav="records"><span>▤</span><small>Mis fichas</small></button>
+  </nav>
+  <footer><p>TROFEX · Peña Jabalí Hunters</p><p>Medición y valoración orientativa · Datos almacenados localmente</p></footer>
   <script src="ciervo-engine.js" defer></script>
   <script src="other-species-engine.js" defer></script>
   <script src="app.js" defer></script>

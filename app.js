@@ -238,15 +238,37 @@ function syncSpeciesCards() {
     card.setAttribute('aria-pressed', String(active));
   });
 }
-$('speciesCards').addEventListener('click', event => {
-  const card = event.target.closest('[data-species]');
-  if (!card) return;
-  $('species').value = card.dataset.species;
+function showView(name) {
+  const views = {home:'homeView',species:'speciesView',detail:'detailView',records:'recordsView'};
+  Object.entries(views).forEach(([key,id]) => { $(id).hidden = key !== name; });
+  document.querySelectorAll('[data-nav]').forEach(button => button.classList.toggle('active', button.dataset.nav === (name === 'detail' ? 'species' : name)));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openSpecies(key) {
+  if (!SPECIES[key]) return;
+  $('species').value = key;
   renderFields();
   syncSpeciesCards();
-  $('estimatorForm').scrollIntoView({behavior:'smooth', block:'start'});
-  const firstField = $('dynamicFields').querySelector('input, select');
-  if (firstField) window.setTimeout(() => firstField.focus({preventScroll:true}), 350);
+  $('detailSpeciesName').textContent = SPECIES[key].name;
+  $('detailSpeciesIntro').textContent = 'Mediciones, consejos y guía práctica para '+SPECIES[key].name.toLowerCase()+'.';
+  $('result').hidden = true;
+  showView('detail');
+  history.replaceState(null,'','#especies/'+key);
+}
+document.addEventListener('click', event => {
+  const card = event.target.closest('[data-species]');
+  if (card) { openSpecies(card.dataset.species); return; }
+  const go = event.target.closest('[data-go]');
+  if (go) { showView(go.dataset.go === 'home' ? 'home' : go.dataset.go === 'species' ? 'species' : 'records'); history.replaceState(null,'','#'+go.dataset.go); return; }
+  const nav = event.target.closest('[data-nav]');
+  if (nav) { showView(nav.dataset.nav); history.replaceState(null,'','#'+nav.dataset.nav); }
+});
+window.addEventListener('hashchange', () => {
+  const match = location.hash.match(/^#especies\/(ciervo|jabali|montes|gamo|muflon|arrui)$/);
+  if (match) openSpecies(match[1]);
+  else if (location.hash === '#records') showView('records');
+  else if (location.hash === '#species') showView('species');
+  else showView('home');
 });
 $('species').addEventListener('change', () => { renderFields(); syncSpeciesCards(); });
 $('estimatorForm').addEventListener('submit', calculate);
@@ -260,6 +282,8 @@ $('recordsList').addEventListener('click', event => {
 function updateConnectionState() { $('connectionState').textContent = navigator.onLine ? 'En línea' : 'Sin conexión'; }
 window.addEventListener('online', updateConnectionState); window.addEventListener('offline', updateConnectionState);
 renderFields(); syncSpeciesCards(); renderRecords(); updateConnectionState();
+const initialMatch = location.hash.match(/^#especies\/(ciervo|jabali|montes|gamo|muflon|arrui)$/);
+if(initialMatch) openSpecies(initialMatch[1]); else if(location.hash==='#records') showView('records'); else if(location.hash==='#species') showView('species'); else showView('home');
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
