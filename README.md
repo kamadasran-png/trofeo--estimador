@@ -44,3 +44,8 @@ node ciervo-engine.test.js
 El resultado del ciervo es una **estimación orientativa**, no una homologación CIC ni una homologación oficial española. La tabla de corona se consulta manualmente. La aplicación no asigna automáticamente una medalla oficial. Para homologar un trofeo debe intervenir un evaluador homologador acreditado.
 
 Las demás especies continúan mostrando índices experimentales y no deben interpretarse como puntuaciones oficiales.
+
+
+### Nomenclatura de perímetros y segundas luchaderas
+
+En la ficha del ciervo, H1 se presenta como «Perímetro entre la luchadera y la punta central» y H2 como «Perímetro entre la punta central y la corona», con medición independiente en cada cuerna. Las segundas luchaderas se introducen por longitud izquierda y derecha; el motor asigna 0 puntos (2–10 cm), 0,5 puntos (10,1–15 cm) y 1 punto (más de 15 cm) a cada una, conforme al manual.
