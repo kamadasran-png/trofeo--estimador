@@ -1,6 +1,6 @@
-# Trofeo Estimador — Peña Jabalí Hunters
+# TROFEX — Peña Jabalí Hunters
 
-PWA estática en español para estimaciones orientativas de trofeos de caza mayor.
+PWA estática en español para la medición y estimación orientativa de trofeos de caza mayor.
 
 ## Ejecutar localmente
 
@@ -44,7 +44,6 @@ node ciervo-engine.test.js
 El resultado del ciervo es una **estimación orientativa**, no una homologación CIC ni una homologación oficial española. La tabla de corona se consulta manualmente. La aplicación no asigna automáticamente una medalla oficial. Para homologar un trofeo debe intervenir un evaluador homologador acreditado.
 
 Las cinco especies restantes ofrecen cálculos orientativos; las valoraciones visuales son manuales y no equivalen a homologación oficial ni asignan medallas.
-
 
 ### Nomenclatura de perímetros y segundas luchaderas
 

@@ -1,7 +1,7 @@
 {
-  "name": "Trofeo Estimador | Peña Jabalí Hunters",
-  "short_name": "Trofeo Hunters",
-  "description": "Estimación orientativa de trofeos de caza mayor.",
+  "name": "TROFEX | Peña Jabalí Hunters",
+  "short_name": "TROFEX",
+  "description": "Herramienta de campo para la medición y estimación orientativa de trofeos de caza mayor.",
   "icons": [
     { "src": "logo-pjhunters.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
@@ -10,6 +10,5 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f1e8",
-  "theme_color": "#263b2d",
-
+  "theme_color": "#263b2d"
 }
