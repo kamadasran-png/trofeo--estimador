@@ -7,13 +7,14 @@ const sample = {
   bezL: 30, bezR: 30, burrL: 22, burrR: 22,
   h1L: 12, h1R: 12, h2L: 10, h2R: 10,
   rawWeight: 6, skull: 'complete_no_jaw', points: 12,
-  spreadInside: 60, centralLeft: 'yes', centralRight: 'yes'
+  spreadInside: 60, secondBrowL: 12, secondBrowR: 16, centralLeft: 'yes', centralRight: 'yes'
 };
 const m = Engine.calculateMeasurements(sample);
 assert.equal(m.weight.adjustedKg, 5.3);
 assert.equal(m.spread.ratioPercent, 75);
 assert.equal(m.spread.points, 2);
 assert.equal(m.subtotal, 144.35);
+assert.deepEqual(m.secondBrowScores, { left: 0.5, right: 1 });
 
 const crown = Engine.assessCrown([5, 8, 11, 12], [6, 9, 13, 16], 7.5);
 assert.equal(crown.total, 8);
@@ -23,10 +24,10 @@ assert.equal(crown.counts.long, 1);
 
 const result = Engine.calculateFinalScore(m, {
   colour: 2, pearling: 2, tineQuality: 2,
-  secondBrowTines: 2, crown: 7.5
+  crown: 7.5
 }, 1, crown);
-assert.equal(result.beautyTotal, 15.5);
-assert.equal(result.total, 158.85);
+assert.equal(result.beautyTotal, 15);
+assert.equal(result.total, 158.35);
 assert.equal(result.officialHomologation, false);
 
 assert.throws(() => Engine.calculateMeasurements({...sample, rawWeight: 0.5}), /negativo/);
