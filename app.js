@@ -104,8 +104,110 @@ const $ = id => document.getElementById(id);
 let latestResult = null;
 const STORAGE_KEY = 'jh-trofeo-estimador-records-v1';
 
+
+function ciervoNumber(id, label, unit, help, full = false, step = '0.1') {
+  return `<div class="field-group${full ? ' full' : ''}"><label class="field-label" for="${id}">${label} (${unit})</label><input class="control" id="${id}" type="number" inputmode="decimal" min="0" step="${step}" required><p class="hint">${help}</p></div>`;
+}
+function ciervoSelect(id, label, options, help) {
+  return `<div class="field-group full"><label class="field-label" for="${id}">${label}</label><select class="control" id="${id}" required>${options.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select><p class="hint">${help}</p></div>`;
+}
+function renderCiervoFields() {
+  $('dynamicFields').innerHTML = `
+    <div class="ciervo-section"><h3>Mediciones principales</h3><p class="hint">Introduce centímetros. No conviertas una medida desconocida en cero.</p></div>
+    ${ciervoNumber('lengthL','Longitud de cuerna izquierda','cm','Desde el borde inferior externo de la roseta, siguiendo la curvatura exterior hasta la punta.',false)}
+    ${ciervoNumber('lengthR','Longitud de cuerna derecha','cm','Mismo criterio que en la cuerna izquierda.',false)}
+    ${ciervoNumber('browL','Luchadera izquierda','cm','Mide por la cara anteroinferior desde su unión con la roseta.')}
+    ${ciervoNumber('browR','Luchadera derecha','cm','Mismo criterio que en la izquierda.')}
+    ${ciervoNumber('bezL','Punta central izquierda','cm','Mide por la cara anteroinferior desde la bisectriz del ángulo con la cuerna.')}
+    ${ciervoNumber('bezR','Punta central derecha','cm','Mismo criterio que en la izquierda.')}
+    ${ciervoNumber('burrL','Perímetro de roseta izquierda','cm','Mide el mayor perímetro, sin adaptar la cinta a las rugosidades.')}
+    ${ciervoNumber('burrR','Perímetro de roseta derecha','cm','Mismo criterio que en la izquierda.')}
+    <div class="ciervo-section"><h3>Perímetros H1 y H2</h3><p class="hint">Las cuatro medidas se introducen por separado.</p></div>
+    ${ciervoNumber('h1L','H1 izquierda','cm','Menor perímetro del tramo indicado en el manual.')}
+    ${ciervoNumber('h1R','H1 derecha','cm','Menor perímetro del tramo indicado en el manual.')}
+    ${ciervoNumber('h2L','H2 izquierda','cm','Menor perímetro del tramo indicado en el manual.')}
+    ${ciervoNumber('h2R','H2 derecha','cm','Menor perímetro del tramo indicado en el manual.')}
+    <div class="ciervo-section"><h3>Peso y preparación del cráneo</h3></div>
+    ${ciervoNumber('rawWeight','Peso bruto del trofeo','kg','Introduce el peso medido antes de aplicar la corrección del tipo de cráneo.',true)}
+    ${ciervoSelect('skull','Preparación del cráneo',[
+      ['','Selecciona una opción'],
+      ['complete_no_jaw','Cráneo completo sin mandíbula inferior (−0,70 kg)'],
+      ['upper_teeth_removed','Cráneo serrado sin dentadura superior (−0,50 kg)'],
+      ['frontal_only','Solo frontal (sin deducción)'],
+      ['pivots_only','Pivotes y muy poco hueso (+0,15 a +0,20 kg)']
+    ],'La corrección se aplica automáticamente según el manual.')}
+    <div class="field-group full" id="pivotsAdditionGroup" hidden><label class="field-label" for="pivotsAddition">Adición por pivotes (kg)</label><input class="control" id="pivotsAddition" type="number" min="0.15" max="0.20" step="0.01"><p class="hint">Selecciona el valor correspondiente dentro del intervalo indicado por el manual.</p></div>
+    <div class="ciervo-section"><h3>Envergadura y puntas</h3></div>
+    ${ciervoNumber('spreadInside','Envergadura interior máxima','cm','Separación interior máxima, medida perpendicular al eje central.',false)}
+    ${ciervoNumber('points','Número de puntas computables','puntas','Cuenta las puntas computables conforme al manual.',false,'1')}
+    <div class="ciervo-section"><h3>Corona</h3><p class="hint">Anota las longitudes de las puntas situadas por encima de la punta central. Separa los valores con comas. Solo computan las de 2 cm o más.</p></div>
+    <div class="field-group full"><label class="field-label" for="crownLeft">Longitudes corona izquierda (cm)</label><input class="control" id="crownLeft" type="text" inputmode="decimal" placeholder="Ej. 4,5; 8; 12; 16"><p class="hint">Introduce cada punta por separado, separada por coma o punto y coma.</p></div>
+    <div class="field-group full"><label class="field-label" for="crownRight">Longitudes corona derecha (cm)</label><input class="control" id="crownRight" type="text" inputmode="decimal" placeholder="Ej. 5; 9; 13; 17"><p class="hint">Se sumarán las puntas de ambas coronas.</p></div>
+    <div class="field-group full"><label class="field-label" for="crownScore">Puntuación de corona según tabla del manual</label><input class="control" id="crownScore" type="number" min="0" max="10" step="0.5" required><p class="hint">La tabla de doble entrada requiere valoración manual. Introduce el valor tras consultar el número total, las puntas largas y las medianas.</p></div>
+    <div class="ciervo-section"><h3>Valoración manual de belleza y penalizaciones</h3></div>
+    ${ciervoNumber('colour','Color (0–2)','puntos','Valoración manual de color.',false,'0.5')}
+    ${ciervoNumber('pearling','Perlado (0–2)','puntos','Valoración manual del perlado.',false,'0.5')}
+    ${ciervoNumber('tineQuality','Calidad de las puntas (0–2)','puntos','Valoración manual del estado y calidad de las puntas.',false,'0.5')}
+    ${ciervoNumber('secondBrowTines','Segundas luchaderas (0–2)','puntos','Valoración conjunta: cada una puede aportar hasta 1 punto.',false,'0.5')}
+    ${ciervoNumber('penalties','Penalizaciones (0–3)','puntos','Introduce la deducción total; se restará del resultado.',false,'0.5')}
+    <div class="field-group full"><label class="field-label"><input id="centralLeft" type="checkbox" checked> Punta central izquierda presente</label><label class="field-label"><input id="centralRight" type="checkbox" checked> Punta central derecha presente</label><p class="hint">Si falta una punta central, se requiere una medición especial que esta versión todavía no automatiza.</p></div>
+  `;
+  $('adjustmentGroup').hidden = true;
+  $('skull').addEventListener('change', () => {
+    $('pivotsAdditionGroup').hidden = $('skull').value !== 'pivots_only';
+    $('pivotsAddition').required = $('skull').value === 'pivots_only';
+  });
+}
+function parseTineInput(id) {
+  const raw = $(id).value.trim();
+  if (!raw) return [];
+  return raw.split(/[;,]+/).map(x => Number(x.trim().replace(',', '.'))).filter(x => Number.isFinite(x));
+}
+function readCiervoValues() {
+  const ids = ['lengthL','lengthR','browL','browR','bezL','bezR','burrL','burrR','h1L','h1R','h2L','h2R','rawWeight','points','spreadInside','crownScore','colour','pearling','tineQuality','secondBrowTines','penalties'];
+  const values = {};
+  for (const id of ids) {
+    const el = $(id);
+    if (!el || el.value.trim() === '') throw new Error('Completa todos los campos obligatorios de la ficha del ciervo.');
+    const n = Number(el.value);
+    if (!Number.isFinite(n)) throw new Error('Revisa el valor introducido en ' + id + '.');
+    values[id] = n;
+  }
+  values.skull = $('skull').value;
+  values.pivotsAddition = $('pivotsAddition').value === '' ? undefined : Number($('pivotsAddition').value);
+  values.centralLeft = $('centralLeft').checked ? 'yes' : 'no';
+  values.centralRight = $('centralRight').checked ? 'yes' : 'no';
+  values.crownLeft = parseTineInput('crownLeft');
+  values.crownRight = parseTineInput('crownRight');
+  return values;
+}
+function calculateCiervo(values) {
+  const measurements = window.CiervoEngine.calculateMeasurements({
+    lengthL: values.lengthL, lengthR: values.lengthR,
+    browL: values.browL, browR: values.browR,
+    bezL: values.bezL, bezR: values.bezR,
+    burrL: values.burrL, burrR: values.burrR,
+    h1L: values.h1L, h1R: values.h1R, h2L: values.h2L, h2R: values.h2R,
+    rawWeight: values.rawWeight, skull: values.skull, pivotsAddition: values.pivotsAddition,
+    points: values.points, spreadInside: values.spreadInside,
+    centralLeft: values.centralLeft, centralRight: values.centralRight
+  });
+  const crown = window.CiervoEngine.assessCrown(values.crownLeft, values.crownRight, values.crownScore);
+  if (crown.total < 5 && values.crownScore !== 0) throw new Error('Con menos de cinco puntas de corona de 2 cm o más, introduce 0 puntos de corona.');
+  if (crown.total >= 5 && values.crownScore === 0) throw new Error('Con cinco o más puntas de corona, revisa la tabla del manual antes de introducir la puntuación.');
+  const beauty = {
+    colour: values.colour, pearling: values.pearling, tineQuality: values.tineQuality,
+    secondBrowTines: values.secondBrowTines, crown: crown.points
+  };
+  const final = window.CiervoEngine.calculateFinalScore(measurements, beauty, values.penalties, crown);
+  const detail = `Mediciones: ${measurements.subtotal.toFixed(2)} pts. Peso corregido: ${measurements.weight.adjustedKg.toFixed(2)} kg. Envergadura interior: ${measurements.spread.ratioPercent.toFixed(1)} % (${measurements.spread.points} pts). Corona: ${crown.total} puntas computables (${crown.counts.short} cortas, ${crown.counts.medium} medianas, ${crown.counts.long} largas), ${crown.points} pts. Belleza: ${final.beautyTotal} pts. Penalizaciones: −${final.penalties} pts. Total orientativo: ${final.total.toFixed(2)} pts.`;
+  return { raw: measurements.subtotal, score: final.total, category: 'Estimación orientativa · no homologada', detail, measurements, final, values };
+}
+
 function renderFields() {
   const species = SPECIES[$('species').value];
+  if ($('species').value === 'ciervo') { renderCiervoFields(); $('result').hidden = true; latestResult = null; return; }
+  $('adjustmentGroup').hidden = false;
   $('dynamicFields').innerHTML = species.fields.map(field => {
     const cls = `field-group${field.full ? ' full' : ''}`;
     if (field.type === 'select') {
@@ -134,6 +236,18 @@ function readValues() {
 function calculate(event) {
   event.preventDefault();
   try {
+    if ($('species').value === 'ciervo') {
+      const values = readCiervoValues();
+      const computed = calculateCiervo(values);
+      latestResult = { speciesKey: 'ciervo', species: 'Ciervo ibérico', values, raw: computed.raw, adjustment: 0, score: computed.score, category: computed.category, detail: computed.detail, createdAt: new Date().toISOString() };
+      $('resultSpecies').textContent = 'Ciervo ibérico';
+      $('resultCategory').textContent = computed.category;
+      $('resultScore').innerHTML = `${computed.score.toFixed(2).replace('.', ',')} <span>puntos estimados</span>`;
+      $('resultDetails').textContent = computed.detail;
+      $('result').hidden = false;
+      $('result').scrollIntoView({behavior:'smooth', block:'nearest'});
+      return;
+    }
     const key = $('species').value;
     const spec = SPECIES[key];
     const values = readValues();
