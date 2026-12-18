@@ -161,7 +161,7 @@ function renderCiervoFields() {
 function parseTineInput(id) {
   const raw = $(id).value.trim();
   if (!raw) return [];
-  return raw.split(/[;,]+/).map(x => Number(x.trim().replace(',', '.'))).filter(x => Number.isFinite(x));
+  return raw.split(';').map(x => Number(x.trim().replace(',', '.'))).filter(x => Number.isFinite(x));
 }
 function readCiervoValues() {
   const ids = ['lengthL','lengthR','browL','browR','bezL','bezR','burrL','burrR','h1L','h1R','h2L','h2R','rawWeight','points','spreadInside','crownScore','colour','pearling','tineQuality','secondBrowTines','penalties'];
