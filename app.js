@@ -139,7 +139,8 @@ function renderCiervoFields() {
     <div class="field-group full" id="pivotsAdditionGroup" hidden><label class="field-label" for="pivotsAddition">Adición por pivotes (kg)</label><input class="control" id="pivotsAddition" type="number" min="0.15" max="0.20" step="0.01"><p class="hint">Selecciona el valor correspondiente dentro del intervalo indicado por el manual.</p></div>
     <div class="ciervo-section"><h3>Envergadura y puntas</h3></div>
     ${ciervoNumber('spreadInside','Envergadura interior máxima','cm','Separación interior máxima, medida perpendicular al eje central.',false)}
-    ${ciervoNumber('points','Número de puntas computables','puntas','Cuenta las puntas computables conforme al manual.',false,'1')}
+    ${ciervoNumber('points','Número de puntas computables','puntas','Cuenta las puntas que superen 2 cm por su parte más corta y cuya longitud sea mayor que la anchura de su base.',false,'1')}
+    <div class="field-group full"><label class="field-label"><input id="pointsCriteriaConfirmed" type="checkbox" required> He comprobado las puntas: más de 2 cm por la parte más corta y longitud mayor que la anchura de la base.</label><p class="hint">En puntas rotas se aplica el criterio especial del manual: al menos 2 cm.</p></div>
     <div class="ciervo-section"><h3>Corona</h3><p class="hint">Anota las longitudes de las puntas situadas por encima de la punta central. Separa los valores con comas. Solo computan las de 2 cm o más.</p></div>
     <div class="field-group full"><label class="field-label" for="crownLeft">Longitudes corona izquierda (cm)</label><input class="control" id="crownLeft" type="text" inputmode="decimal" placeholder="Ej. 4,5; 8; 12; 16"><p class="hint">Introduce cada punta por separado, separada por coma o punto y coma.</p></div>
     <div class="field-group full"><label class="field-label" for="crownRight">Longitudes corona derecha (cm)</label><input class="control" id="crownRight" type="text" inputmode="decimal" placeholder="Ej. 5; 9; 13; 17"><p class="hint">Se sumarán las puntas de ambas coronas.</p></div>
@@ -179,6 +180,7 @@ function readCiervoValues() {
   }
   values.skull = $('skull').value;
   values.pivotsAddition = $('pivotsAddition').value === '' ? undefined : Number($('pivotsAddition').value);
+  values.pointsCriteriaConfirmed = $('pointsCriteriaConfirmed').checked;
   values.centralLeft = $('centralLeft').checked ? 'yes' : 'no';
   values.centralRight = $('centralRight').checked ? 'yes' : 'no';
   values.crownLeft = parseTineInput('crownLeft');
@@ -195,7 +197,8 @@ function calculateCiervo(values) {
     rawWeight: values.rawWeight, skull: values.skull, pivotsAddition: values.pivotsAddition,
     points: values.points, spreadInside: values.spreadInside,
     secondBrowL: values.secondBrowL, secondBrowR: values.secondBrowR,
-    centralLeft: values.centralLeft, centralRight: values.centralRight
+    centralLeft: values.centralLeft, centralRight: values.centralRight,
+    pointsCriteriaConfirmed: values.pointsCriteriaConfirmed
   });
   const crown = window.CiervoEngine.assessCrown(values.crownLeft, values.crownRight, values.crownScore);
   if (crown.total < 5 && values.crownScore !== 0) throw new Error('Con menos de cinco puntas de corona de 2 cm o más, introduce 0 puntos de corona.');
