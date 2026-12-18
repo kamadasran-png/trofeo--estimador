@@ -62,6 +62,7 @@
       spreadInside: number(data, 'spreadInside', 'Envergadura interior', 0, 200)
     };
     if (!Number.isInteger(v.points)) throw new Error('El número de puntas computables debe ser entero.');
+    if (data.pointsCriteriaConfirmed !== true) throw new Error('Confirma que has comprobado la longitud y la anchura de la base de cada punta conforme al manual.');
     if (data.centralLeft !== 'yes' || data.centralRight !== 'yes') {
       throw new Error('La ausencia de una punta central requiere medición especial de los subtramos. Esta versión no permite estimarla automáticamente; no se calculará una puntuación incompleta.');
     }
