@@ -51,10 +51,12 @@
       bezR: number(data, 'bezR', 'Punta central derecha'),
       burrL: number(data, 'burrL', 'Roseta izquierda'),
       burrR: number(data, 'burrR', 'Roseta derecha'),
-      h1L: number(data, 'h1L', 'H1 izquierda'),
-      h1R: number(data, 'h1R', 'H1 derecha'),
-      h2L: number(data, 'h2L', 'H2 izquierda'),
-      h2R: number(data, 'h2R', 'H2 derecha'),
+      h1L: number(data, 'h1L', 'Perímetro entre luchadera y punta central izquierda'),
+      h1R: number(data, 'h1R', 'Perímetro entre luchadera y punta central derecha'),
+      h2L: number(data, 'h2L', 'Perímetro entre punta central y corona izquierda'),
+      h2R: number(data, 'h2R', 'Perímetro entre punta central y corona derecha'),
+      secondBrowL: number(data, 'secondBrowL', 'Longitud segunda luchadera izquierda', 0, 100),
+      secondBrowR: number(data, 'secondBrowR', 'Longitud segunda luchadera derecha', 0, 100),
       rawWeight: number(data, 'rawWeight', 'Peso bruto', 0, 20),
       points: number(data, 'points', 'Número de puntas computables', 0, 100),
       spreadInside: number(data, 'spreadInside', 'Envergadura interior', 0, 200)
@@ -101,6 +103,7 @@
     const subtotal = Object.values(breakdown).reduce((sum, n) => sum + n, 0);
     return {
       status: 'measurements_calculated', breakdown, subtotal,
+      secondBrowScores: { left: v.secondBrowL > 15 ? 1 : v.secondBrowL > 10 ? 0.5 : 0, right: v.secondBrowR > 15 ? 1 : v.secondBrowR > 10 ? 0.5 : 0 },
       weight: { rawKg: v.rawWeight, correctionKg: weightCorrection, adjustedKg: adjustedWeight },
       spread: { interiorCm: v.spreadInside, ratioPercent: ratio, points: spreadPoints }
     };
@@ -108,7 +111,7 @@
 
   function calculateFinalScore(measurements, beauty, penalties, crown) {
     if (!measurements || measurements.status !== 'measurements_calculated') throw new Error('No hay mediciones completas.');
-    const limits = { colour: 2, pearling: 2, tineQuality: 2, secondBrowTines: 2, crown: 10 };
+    const limits = { colour: 2, pearling: 2, tineQuality: 2, crown: 10 };
     let beautyTotal = 0;
     for (const [key, max] of Object.entries(limits)) {
       const n = beauty[key];
@@ -117,6 +120,7 @@
       }
       beautyTotal += n;
     }
+    beautyTotal += measurements.secondBrowScores.left + measurements.secondBrowScores.right;
     if (beauty.crown !== crown.points) throw new Error('La puntuación de corona no coincide con su valoración.');
     if (typeof penalties !== 'number' || !Number.isFinite(penalties) || penalties < 0 || penalties > 3) {
       throw new Error('Las penalizaciones deben estar entre 0 y 3 puntos.');
@@ -125,7 +129,7 @@
       status: 'orientative_estimate',
       subtotal: measurements.subtotal,
       beautyTotal,
-      beauty,
+      beauty: { ...beauty, secondBrowTines: measurements.secondBrowScores.left + measurements.secondBrowScores.right, secondBrowScores: measurements.secondBrowScores },
       penalties,
       total: measurements.subtotal + beautyTotal - penalties,
       crown,
