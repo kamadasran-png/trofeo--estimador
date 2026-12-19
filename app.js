@@ -134,7 +134,7 @@ function saveFieldDraft(event){
 }
 function loadFieldRecord(id){
  const record=getRecords().find(r=>r.id===id);if(!record||!record.fieldCapture)return;
- activeFieldRecordId=id;openSpecies(record.speciesKey);setMode('field');
+ openSpecies(record.speciesKey);activeFieldRecordId=id;setMode('field');
  $('fieldDate').value=record.fieldCapture.date||'';$('fieldReference').value=record.fieldCapture.reference||'';$('fieldLocation').value=record.fieldCapture.location||'';$('fieldNotes').value=record.fieldCapture.notes||'';
  for(const [k,v] of Object.entries(record.fieldCapture.data||{})){const el=$('field_'+k);if(el)el.value=v;}
 }
