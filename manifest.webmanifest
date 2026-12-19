@@ -1,10 +1,10 @@
 {
-  "name": "TROFEX | Medición y valoración de trofeos",
-  "short_name": "TROFEX",
+  "name": "CAZASCORE | Medición y valoración de trofeos",
+  "short_name": "CAZASCORE",
   "description": "Medición y estimación orientativa de trofeos de caza mayor.",
   "icons": [
     {
-      "src": "logo-trofex.svg",
+      "src": "logo-cazascore.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
