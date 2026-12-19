@@ -305,12 +305,16 @@ function showView(name) {
 }
 function openSpecies(key) {
   if (!SPECIES[key]) return;
+  activeFieldRecordId = null;
   $('species').value = key;
+  $('fieldReference').value = ''; $('fieldLocation').value = ''; $('fieldNotes').value = '';
+  $('fieldDate').value = new Date().toISOString().slice(0,10);
   renderFields();
   syncSpeciesCards();
   $('detailSpeciesName').textContent = SPECIES[key].name;
   $('detailSpeciesIntro').textContent = 'Mediciones, consejos y guía práctica para '+SPECIES[key].name.toLowerCase()+'.';
   $('result').hidden = true;
+  setMode('field');
   showView('detail');
   history.replaceState(null,'','#especies/'+key);
 }
