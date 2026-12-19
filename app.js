@@ -92,6 +92,54 @@ const $ = id => document.getElementById(id);
 let latestResult = null;
 const STORAGE_KEY = 'jh-trofeo-estimador-records-v1';
 
+const FIELD_SCHEMA = {
+ ciervo:[['lengthL','Longitud aproximada cuerna izquierda','cm'],['lengthR','Longitud aproximada cuerna derecha','cm'],['browL','Luchadera izquierda','cm'],['browR','Luchadera derecha','cm'],['bezL','Punta central izquierda','cm'],['bezR','Punta central derecha','cm'],['pointsL','Puntas aproximadas lado izquierdo','n'],['pointsR','Puntas aproximadas lado derecho','n'],['spread','Envergadura','cm'],['spreadType','Tipo de envergadura','select',['','No indicado'],['inside','Interior'],['outside','Exterior']],['crown','Desarrollo de corona','select',['','No apreciable'],['low','Escaso'],['medium','Medio'],['high','Amplio']],['symmetry','Simetría','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']],['condition','Estado','select',['','No indicado'],['intact','Íntegro'],['broken','Rotura visible'],['damaged','Daño o deformación']]],
+ jabali:[['lengthLeft','Longitud visual colmillo izquierdo','cm'],['lengthRight','Longitud visual colmillo derecho','cm'],['width','Anchura aparente','mm'],['amoladeras','Desarrollo de amoladeras','select',['','No valorado'],['low','Bajo'],['medium','Medio'],['high','Alto']],['symmetry','Simetría','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']],['condition','Estado de puntas/superficie','select',['','No apreciable'],['good','Conservada'],['worn','Desgastada'],['damaged','Dañada']]],
+ montes:[['lengthLeft','Longitud aproximada cuerno izquierdo','cm'],['lengthRight','Longitud aproximada cuerno derecho','cm'],['circBaseLeft','Perímetro basal izquierdo','cm'],['circBaseRight','Perímetro basal derecho','cm'],['spread','Envergadura exterior','cm'],['medrons','Medrones visibles','n'],['curvature','Curvatura','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']],['symmetry','Simetría','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']]],
+ gamo:[['lengthLeft','Longitud cuerna izquierda','cm'],['lengthRight','Longitud cuerna derecha','cm'],['palaLengthLeft','Longitud pala izquierda','cm'],['palaLengthRight','Longitud pala derecha','cm'],['palaWidthLeft','Anchura pala izquierda','cm'],['palaWidthRight','Anchura pala derecha','cm'],['spread','Envergadura','cm'],['spreadType','Tipo de envergadura','select',['','No indicado'],['inside','Interior'],['outside','Exterior']],['brow','Desarrollo de luchaderas','select',['','No valorado'],['low','Bajo'],['medium','Medio'],['high','Alto']],['palas','Desarrollo de palas','select',['','No valorado'],['low','Bajo'],['medium','Medio'],['high','Alto']],['symmetry','Simetría','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']]],
+ muflon:[['lengthLeft','Longitud cuerno izquierdo','cm'],['lengthRight','Longitud cuerno derecho','cm'],['circBaseLeft','Perímetro basal izquierdo','cm'],['circBaseRight','Perímetro basal derecho','cm'],['circMidLeft','Perímetro segundo tercio izquierdo','cm'],['circMidRight','Perímetro segundo tercio derecho','cm'],['spread','Envergadura exterior','cm'],['tipGap','Separación entre puntas','cm'],['curvature','Apertura/curvatura','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']],['symmetry','Simetría','select',['','No valorada'],['low','Baja'],['medium','Media'],['high','Alta']]],
+ arrui:[['lengthLeft','Longitud cuerno izquierdo','cm'],['lengthRight','Longitud cuerno derecho','cm'],['baseLeft','Perímetro base izquierdo','cm'],['baseRight','Perímetro base derecho','cm'],['q1Left','Perímetro primer cuarto izquierdo','cm'],['q1Right','Perímetro primer cuarto derecho','cm'],['q2Left','Perímetro segundo cuarto izquierdo','cm'],['q2Right','Perímetro segundo cuarto derecho','cm'],['q3Left','Perímetro tercer cuarto izquierdo','cm'],['q3Right','Perímetro tercer cuarto derecho','cm'],['spread','Envergadura exterior','cm'],['tipGap','Separación entre puntas','cm']]
+};
+let activeFieldRecordId = null;
+let currentMode = 'field';
+function renderFieldMode(){
+ const key=$('species').value, schema=FIELD_SCHEMA[key]||[];
+ $('fieldDate').value=$('fieldDate').value||new Date().toISOString().slice(0,10);
+ $('fieldDynamicFields').innerHTML=schema.map(item=>{
+  const [id,label,unit]=item;
+  if(unit==='select') return '<div class="field-group"><label class="field-label" for="field_'+id+'">'+label+'</label><select class="control" id="field_'+id+'">'+item.slice(3).map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></div>';
+  return '<div class="field-group"><label class="field-label" for="field_'+id+'">'+label+(unit==='cm'?' (cm)':unit==='mm'?' (mm)': ' (aprox.)')+'</label><input class="control" id="field_'+id+'" type="number" inputmode="decimal" min="0" step="'+(unit==='n'?'1':'0.1')+'"></div>';
+ }).join('')+'<p class="hint full">Los campos numéricos de este apartado son observaciones: no se transfieren al cálculo avanzado.</p>';
+}
+function setMode(mode){
+ currentMode=mode;
+ $('fieldModePanel').hidden=mode!=='field';
+ $('estimatorForm').closest('.species-panel').hidden=mode!=='advanced';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('is-active',b.dataset.mode===mode));
+ $('result').hidden=true;
+ if(mode==='field') renderFieldMode();
+}
+function saveFieldDraft(event){
+ event.preventDefault();
+ const key=$('species').value, schema=FIELD_SCHEMA[key]||{}, data={};
+ for(const item of schema){
+  const [id,,unit]=item,el=$('field_'+id); if(!el||el.value==='')continue;
+  data[id]=unit==='select'?el.value:Number(el.value);
+ }
+ const record={id:activeFieldRecordId||('field-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),speciesKey:key,species:SPECIES[key].name,category:'Ficha de campo',status:'field_saved',createdAt:new Date().toISOString(),fieldCapture:{date:$('fieldDate').value,reference:$('fieldReference').value.trim(),location:$('fieldLocation').value.trim(),notes:$('fieldNotes').value.trim(),data,dataStatus:Object.fromEntries(Object.keys(data).map(k=>[k,'estimated']))},advancedSessions:[]};
+ const records=getRecords(),idx=records.findIndex(r=>r.id===record.id);
+ if(idx>=0){record.advancedSessions=records[idx].advancedSessions||[];records[idx]={...records[idx],...record};}else records.push(record);
+ try{setRecords(records);activeFieldRecordId=record.id;renderRecords();window.alert('Ficha de campo guardada. Puedes completarla más adelante en modo avanzado.');}
+ catch(e){window.alert('No se ha podido guardar la ficha. Comprueba el espacio disponible.');}
+}
+function loadFieldRecord(id){
+ const record=getRecords().find(r=>r.id===id);if(!record||!record.fieldCapture)return;
+ activeFieldRecordId=id;openSpecies(record.speciesKey);setMode('field');
+ $('fieldDate').value=record.fieldCapture.date||'';$('fieldReference').value=record.fieldCapture.reference||'';$('fieldLocation').value=record.fieldCapture.location||'';$('fieldNotes').value=record.fieldCapture.notes||'';
+ for(const [k,v] of Object.entries(record.fieldCapture.data||{})){const el=$('field_'+k);if(el)el.value=v;}
+}
+
+
 
 function ciervoNumber(id, label, unit, help, full = false, step = '0.1') {
   return `<div class="field-group${full ? ' full' : ''}"><label class="field-label" for="${id}">${label} (${unit})</label><input class="control" id="${id}" type="number" inputmode="decimal" min="0" step="${step}" required><p class="hint">${help}</p></div>`;
@@ -200,7 +248,7 @@ function calculateCiervo(values) {
   return { raw: measurements.subtotal, score: final.total, category: 'Estimación orientativa · no homologada', detail, measurements, final, values };
 }
 
-function renderFields(){const key=$('species').value,spec=SPECIES[key];if(key==='ciervo'){$('adjustmentGroup').hidden=true;renderCiervoFields();renderMeasurementGuide();$('result').hidden=true;latestResult=null;return;}$('adjustmentGroup').hidden=true;$('dynamicFields').innerHTML=spec.fields.map(f=>{const cls='field-group'+(f.full?' full':'');if(f.type==='select')return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+'</label><select class="control" id="'+f.id+'" required>'+f.options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select><p class="hint">'+f.help+'</p></div>';return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+' ('+f.unit+')</label><input class="control" id="'+f.id+'" type="number" inputmode="decimal" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" required><p class="hint">'+f.help+'</p></div>';}).join('');renderMeasurementGuide();$('result').hidden=true;latestResult=null;}
+function renderFields(){renderFieldMode();const key=$('species').value,spec=SPECIES[key];if(key==='ciervo'){$('adjustmentGroup').hidden=true;renderCiervoFields();renderMeasurementGuide();$('result').hidden=true;latestResult=null;return;}$('adjustmentGroup').hidden=true;$('dynamicFields').innerHTML=spec.fields.map(f=>{const cls='field-group'+(f.full?' full':'');if(f.type==='select')return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+'</label><select class="control" id="'+f.id+'" required>'+f.options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select><p class="hint">'+f.help+'</p></div>';return '<div class="'+cls+'"><label class="field-label" for="'+f.id+'">'+f.label+' ('+f.unit+')</label><input class="control" id="'+f.id+'" type="number" inputmode="decimal" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" required><p class="hint">'+f.help+'</p></div>';}).join('');renderMeasurementGuide();$('result').hidden=true;latestResult=null;}
 function readValues(){const spec=SPECIES[$('species').value],v={};for(const f of spec.fields){const el=$(f.id);if(!el||el.value.trim()==='')throw new Error('Completa «'+f.label+'».');const n=Number(el.value);if(!Number.isFinite(n)||n<f.min||n>f.max)throw new Error('Revisa «'+f.label+'».');if(Math.abs(n/f.step-Math.round(n/f.step))>1e-7)throw new Error('«'+f.label+'» debe respetar incrementos de '+f.step+'.');v[f.id]=n;}return v;}
 function calculate(event){event.preventDefault();try{if($('species').value==='ciervo'){const v=readCiervoValues(),c=calculateCiervo(v);latestResult={speciesKey:'ciervo',species:'Ciervo ibérico',values:v,raw:c.raw,adjustment:0,score:c.score,category:c.category,detail:c.detail,createdAt:new Date().toISOString()};$('resultSpecies').textContent='Ciervo ibérico';$('resultCategory').textContent=c.category;$('resultScore').innerHTML=c.score.toFixed(2).replace('.',',')+' <span>puntos estimados</span>';$('resultDetails').textContent=c.detail;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'nearest'});return;}const key=$('species').value,spec=SPECIES[key],v=readValues(),c=OTHER_SPECIES_ENGINE.calculate(key,v),detail=c.lines.join(' · ')+' | Subtotal '+c.subtotal.toFixed(2)+' · Belleza +'+c.beauty.toFixed(2)+' · Penalizaciones −'+c.penalties.toFixed(2)+' · Total '+c.total.toFixed(2)+' pts. '+c.warnings.join(' ');latestResult={speciesKey:key,species:spec.name,values:v,raw:c.subtotal,score:c.total,category:c.category,detail,breakdown:c,createdAt:new Date().toISOString()};$('resultSpecies').textContent=spec.name;$('resultCategory').textContent='Estimación orientativa · sin medalla';$('resultScore').innerHTML=c.total.toFixed(2).replace('.',',')+' <span>puntos estimados</span>';$('resultDetails').textContent=detail;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){window.alert(e.message);}}
 function getRecords() {
@@ -212,7 +260,7 @@ function formatDate(iso) { return new Date(iso).toLocaleString('es-ES', {dateSty
 function renderRecords() {
   const records = getRecords();
   if (!records.length) { $('recordsList').innerHTML = '<p class="empty-state">Todavía no has guardado ninguna ficha.</p>'; return; }
-  $('recordsList').innerHTML = records.slice().reverse().map(record => `<article class="record"><div><strong>${escapeHTML(record.species)} · ${escapeHTML(record.category)}</strong><small>${escapeHTML(formatDate(record.createdAt))}</small><small>${escapeHTML(record.detail)}</small></div><div class="record-actions"><span class="record-score">${Number(record.score).toFixed(1).replace('.', ',')} pts</span><button class="delete-record" type="button" data-delete="${record.id}" aria-label="Eliminar ficha">Eliminar</button></div></article>`).join('');
+  $('recordsList').innerHTML = records.slice().reverse().map(record => `<article class="record"><div><strong>${escapeHTML(record.species)} · ${escapeHTML(record.category||'Ficha')}</strong><small>${escapeHTML(formatDate(record.createdAt))}</small><small>${escapeHTML(record.detail||record.fieldCapture?.notes||'Sin resultado técnico. '+(record.fieldCapture?.location||''))}</small>${record.fieldCapture?'<button type="button" class="text-button" data-open-field="'+record.id+'">Continuar ficha →</button>':''}</div><div class="record-actions">${Number.isFinite(Number(record.score))&&record.score!==undefined?'<span class="record-score">'+Number(record.score).toFixed(1).replace('.', ',')+' pts</span>':'<span class="record-score">Campo</span>'}<button class="delete-record" type="button" data-delete="${record.id}" aria-label="Eliminar ficha">Eliminar</button></div></article>`).join('');
 }
 function escapeHTML(value) { return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
 function saveRecord() {
@@ -271,11 +319,11 @@ window.addEventListener('hashchange', () => {
   else showView('home');
 });
 $('species').addEventListener('change', () => { renderFields(); syncSpeciesCards(); });
-$('estimatorForm').addEventListener('submit', calculate);
+$('estimatorForm').addEventListener('submit', calculate);\n$('fieldModeForm').addEventListener('submit', saveFieldDraft);\ndocument.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 $('saveRecord').addEventListener('click', saveRecord);
 $('exportRecords').addEventListener('click', exportRecords);
 $('recordsList').addEventListener('click', event => {
-  const button = event.target.closest('[data-delete]'); if (!button) return;
+  const open=event.target.closest('[data-open-field]');if(open){loadFieldRecord(open.dataset.openField);return;}\n  const button = event.target.closest('[data-delete]'); if (!button) return;
   if (!window.confirm('¿Eliminar esta ficha guardada en este dispositivo?')) return;
   setRecords(getRecords().filter(record => record.id !== button.dataset.delete)); renderRecords();
 });
