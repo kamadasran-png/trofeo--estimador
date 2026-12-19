@@ -266,7 +266,18 @@ function escapeHTML(value) { return String(value).replace(/[&<>"']/g, char => ({
 function saveRecord() {
   if (!latestResult) return;
   const records = getRecords();
-  records.push({...latestResult, id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`});
+  if (activeFieldRecordId) {
+    const idx = records.findIndex(r => r.id === activeFieldRecordId);
+    if (idx >= 0) {
+      const old = records[idx];
+      old.advancedSessions = old.advancedSessions || [];
+      old.advancedSessions.push({...latestResult, createdAt:new Date().toISOString(), status:'advanced_complete'});
+      old.status = 'advanced_complete'; old.score = latestResult.score; old.category = latestResult.category; old.detail = latestResult.detail; old.createdAt = new Date().toISOString();
+      try { setRecords(records); renderRecords(); $('saveRecord').textContent = 'Medición avanzada guardada'; return; }
+      catch { window.alert('No se ha podido guardar la medición.'); return; }
+    }
+  }
+  records.push({...latestResult, id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, status:'advanced_complete', advancedSessions:[]});
   try { setRecords(records); renderRecords(); $('saveRecord').textContent = 'Ficha guardada'; }
   catch { window.alert('No se ha podido guardar la ficha. Comprueba el espacio disponible en el dispositivo.'); }
 }
@@ -319,11 +330,14 @@ window.addEventListener('hashchange', () => {
   else showView('home');
 });
 $('species').addEventListener('change', () => { renderFields(); syncSpeciesCards(); });
-$('estimatorForm').addEventListener('submit', calculate);\n$('fieldModeForm').addEventListener('submit', saveFieldDraft);\ndocument.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('estimatorForm').addEventListener('submit', calculate);
+$('fieldModeForm').addEventListener('submit', saveFieldDraft);
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 $('saveRecord').addEventListener('click', saveRecord);
 $('exportRecords').addEventListener('click', exportRecords);
 $('recordsList').addEventListener('click', event => {
-  const open=event.target.closest('[data-open-field]');if(open){loadFieldRecord(open.dataset.openField);return;}\n  const button = event.target.closest('[data-delete]'); if (!button) return;
+  const open=event.target.closest('[data-open-field]');if(open){loadFieldRecord(open.dataset.openField);return;}
+  const button = event.target.closest('[data-delete]'); if (!button) return;
   if (!window.confirm('¿Eliminar esta ficha guardada en este dispositivo?')) return;
   setRecords(getRecords().filter(record => record.id !== button.dataset.delete)); renderRecords();
 });
