@@ -100,6 +100,24 @@
     <section id="detailView" class="app-view" hidden>
       <button class="back-link" type="button" data-go="species">← Todas las especies</button>
       <div class="detail-heading"><p class="eyebrow">FICHA DE MEDICIÓN</p><h1 id="detailSpeciesName">Ciervo</h1><p id="detailSpeciesIntro">Mediciones, consejos y estimación.</p></div>
+      <div class="mode-switch" role="group" aria-label="Tipo de medición">
+        <button type="button" class="mode-button is-active" data-mode="field">Modo campo <small>Observación rápida</small></button>
+        <button type="button" class="mode-button" data-mode="advanced">Modo avanzado <small>Medición técnica</small></button>
+      </div>
+      <section id="fieldModePanel" class="panel field-mode-panel">
+        <div class="section-title-row"><div><p class="eyebrow">REGISTRO INICIAL</p><h2>Ficha de campo</h2></div><span class="mode-tag">Datos orientativos</span></div>
+        <p class="hint">Puedes guardar una ficha incompleta. Las aproximaciones se conservarán como observaciones y no se utilizarán para calcular una puntuación técnica.</p>
+        <form id="fieldModeForm" novalidate>
+          <div class="fields">
+            <div class="field-group"><label class="field-label" for="fieldDate">Fecha</label><input class="control" id="fieldDate" type="date" required></div>
+            <div class="field-group"><label class="field-label" for="fieldReference">Referencia de la pieza</label><input class="control" id="fieldReference" type="text" maxlength="80" placeholder="Opcional"></div>
+            <div class="field-group full"><label class="field-label" for="fieldLocation">Localidad o coto</label><input class="control" id="fieldLocation" type="text" maxlength="120" placeholder="Opcional"></div>
+            <div class="field-group full"><label class="field-label" for="fieldNotes">Observaciones</label><textarea class="control" id="fieldNotes" rows="3" maxlength="1000" placeholder="Daños visibles, simetría, desarrollo…"></textarea></div>
+          </div>
+          <div id="fieldDynamicFields" class="fields"></div>
+          <button class="primary-button" type="submit">Guardar ficha de campo</button>
+        </form>
+      </section>
       <section class="panel species-panel">
         <select id="species" class="control" hidden aria-label="Especie seleccionada"><option value="ciervo">Ciervo</option><option value="jabali">Jabalí</option><option value="montes">Macho montés</option><option value="gamo">Gamo</option><option value="muflon">Muflón</option><option value="arrui">Arruí</option></select>
         <form id="estimatorForm" novalidate>
