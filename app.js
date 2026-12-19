@@ -108,7 +108,7 @@ function renderFieldMode(){
  $('fieldDynamicFields').innerHTML=schema.map(item=>{
   const [id,label,unit]=item;
   if(unit==='select') return '<div class="field-group"><label class="field-label" for="field_'+id+'">'+label+'</label><select class="control" id="field_'+id+'">'+item.slice(3).map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></div>';
-  return '<div class="field-group"><label class="field-label" for="field_'+id+'">'+label+(unit==='cm'?' (cm)':unit==='mm'?' (mm)': ' (aprox.)')+'</label><input class="control" id="field_'+id+'" type="number" inputmode="decimal" min="0" step="'+(unit==='n'?'1':'0.1')+'"></div>';
+  return '<div class="field-group"><label class="field-label" for="field_'+id+'">'+label+(unit==='cm'?' (cm)':unit==='mm'?' (mm)': ' (aprox.)')+'</label><input class="control" id="field_'+id+'" type="number" inputmode="decimal" min="0" step="'+(unit==='n'?'1':'0.1')+'"><label class="field-status-label" for="field_status_'+id+'">Tipo de dato</label><select class="control field-status" id="field_status_'+id+'"><option value="estimated">Estimado visualmente</option><option value="measured">Medido con instrumento</option></select></div>';
  }).join('')+'<p class="hint full">Los campos numéricos de este apartado son observaciones: no se transfieren al cálculo avanzado.</p>';
 }
 function setMode(mode){
@@ -126,7 +126,7 @@ function saveFieldDraft(event){
   const [id,,unit]=item,el=$('field_'+id); if(!el||el.value==='')continue;
   data[id]=unit==='select'?el.value:Number(el.value);
  }
- const record={id:activeFieldRecordId||('field-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),speciesKey:key,species:SPECIES[key].name,category:'Ficha de campo',status:'field_saved',createdAt:new Date().toISOString(),fieldCapture:{date:$('fieldDate').value,reference:$('fieldReference').value.trim(),location:$('fieldLocation').value.trim(),notes:$('fieldNotes').value.trim(),data,dataStatus:Object.fromEntries(Object.keys(data).map(k=>[k,'estimated']))},advancedSessions:[]};
+ const record={id:activeFieldRecordId||('field-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),speciesKey:key,species:SPECIES[key].name,category:'Ficha de campo',status:'field_saved',createdAt:new Date().toISOString(),fieldCapture:{date:$('fieldDate').value,reference:$('fieldReference').value.trim(),location:$('fieldLocation').value.trim(),notes:$('fieldNotes').value.trim(),data,dataStatus:Object.fromEntries(Object.keys(data).map(k=>{const status=$('field_status_'+k);return [k,status?status.value:'observed'];}))},advancedSessions:[]};
  const records=getRecords(),idx=records.findIndex(r=>r.id===record.id);
  if(idx>=0){record.advancedSessions=records[idx].advancedSessions||[];records[idx]={...records[idx],...record};}else records.push(record);
  try{setRecords(records);activeFieldRecordId=record.id;renderRecords();window.alert('Ficha de campo guardada. Puedes completarla más adelante en modo avanzado.');}
@@ -136,7 +136,7 @@ function loadFieldRecord(id){
  const record=getRecords().find(r=>r.id===id);if(!record||!record.fieldCapture)return;
  openSpecies(record.speciesKey);activeFieldRecordId=id;setMode('field');
  $('fieldDate').value=record.fieldCapture.date||'';$('fieldReference').value=record.fieldCapture.reference||'';$('fieldLocation').value=record.fieldCapture.location||'';$('fieldNotes').value=record.fieldCapture.notes||'';
- for(const [k,v] of Object.entries(record.fieldCapture.data||{})){const el=$('field_'+k);if(el)el.value=v;}
+ for(const [k,v] of Object.entries(record.fieldCapture.data||{})){const el=$('field_'+k);if(el)el.value=v;const status=$('field_status_'+k);if(status)status.value=(record.fieldCapture.dataStatus||{})[k]||'estimated';}
 }
 
 
