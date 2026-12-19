@@ -1,4 +1,4 @@
-# TROFEX — Peña Jabalí Hunters
+# CAZASCORE — Peña Jabalí Hunters
 
 PWA estática en español para la medición y estimación orientativa de trofeos de caza mayor.
 
