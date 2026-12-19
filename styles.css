@@ -188,3 +188,4 @@ footer{padding-bottom:20px}.species-panel{padding:18px}
 .mode-tag{font-size:.68rem;background:#f1eee4;border-radius:20px;padding:6px 9px;color:#625b48;white-space:nowrap}
 .field-mode-panel .fields{margin-top:14px}
 .field-mode-panel textarea{resize:vertical;min-height:84px}
+.field-status-label{display:block;font-size:.72rem;font-weight:650;color:var(--muted);margin:7px 0 4px}.field-status{min-height:40px;padding:8px;font-size:.83rem}
