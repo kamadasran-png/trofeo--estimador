@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jh-trofex-v19';
+const CACHE_NAME = 'jh-cazascore-v20';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './ciervo-engine.js', './other-species-engine.js', './manifest.webmanifest', './icon.svg', './logo-pjhunters.png', './logo-trofex.svg', './favicon.svg', './trofex-horizontal.svg', './trofex-monochrome.svg', './brand/README.md', './guides/ciervo.svg', './guides/jabali.svg', './guides/montes.svg', './guides/gamo.svg', './guides/muflon.svg', './guides/arrui.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
