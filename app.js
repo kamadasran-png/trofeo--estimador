@@ -80,7 +80,7 @@ const MEASUREMENT_GUIDES = {
     <h4>Perímetro de la base</h4><p>Mide perpendicularmente al eje del cuerno, sin incluir el borde. La sección debe formar una circunferencia, no una elipse.</p>
     <h4>Perímetros por cuartos</h4><p>Divide en cuatro la longitud del cuerno más largo. Marca esos puntos en ambos cuernos y mide la sección correspondiente en cada marca: base, primer cuarto, segundo cuarto y tercer cuarto. No dividas cada cuerno por separado.</p>
     <h4>Datos complementarios</h4><p>La ficha recoge también la máxima envergadura exterior y la máxima separación entre puntas como informaciones suplementarias. No las confundas entre sí.</p>
-    <p class="guide-note">Aviso: en Castilla-La Mancha el arruí figura como especie exótica objeto de control de poblaciones. Esta ficha sirve como referencia de medición; TROFEX ofrece una estimación orientativa y no una homologación oficial.</p>
+    <p class="guide-note">Aviso: en Castilla-La Mancha el arruí figura como especie exótica objeto de control de poblaciones. Esta ficha sirve como referencia de medición; CAZASCORE ofrece una estimación orientativa y no una homologación oficial.</p>
   </div></details>`
 };
 function renderMeasurementGuide() {
