@@ -1,5 +1,5 @@
-const CACHE_NAME = 'jh-cazascore-v21';
-const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './ciervo-engine.js', './other-species-engine.js', './manifest.webmanifest', './icon.svg', './logo-pjhunters.png', './logo-cazascore.svg', './favicon.svg', './cazascore-horizontal.svg', './cazascore-monochrome.svg', './brand/README.md', './guides/ciervo.svg', './guides/jabali.svg', './guides/montes.svg', './guides/gamo.svg', './guides/muflon.svg', './guides/arrui.svg'];
+const CACHE_NAME = 'jh-cazascore-v22';
+const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './ciervo-engine.js', './other-species-engine.js', './manifest.webmanifest', './icon.svg', './logo-pjhunters.png', './logo-cazascore.svg', './favicon.svg', './cazascore-ciervo-berreando.jpg', './cazascore-horizontal.svg', './cazascore-monochrome.svg', './brand/README.md', './guides/ciervo.svg', './guides/jabali.svg', './guides/montes.svg', './guides/gamo.svg', './guides/muflon.svg', './guides/arrui.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
