@@ -128,15 +128,22 @@ function saveFieldDraft(event){
  }
  const record={id:activeFieldRecordId||('field-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),speciesKey:key,species:SPECIES[key].name,category:'Ficha de campo',status:'field_saved',createdAt:new Date().toISOString(),fieldCapture:{date:$('fieldDate').value,reference:$('fieldReference').value.trim(),location:$('fieldLocation').value.trim(),notes:$('fieldNotes').value.trim(),data,dataStatus:Object.fromEntries(Object.keys(data).map(k=>{const status=$('field_status_'+k);return [k,status?status.value:'observed'];}))},advancedSessions:[]};
  const records=getRecords(),idx=records.findIndex(r=>r.id===record.id);
- if(idx>=0){record.advancedSessions=records[idx].advancedSessions||[];records[idx]={...records[idx],...record};}else records.push(record);
+ if(idx>=0){
+  const previous=records[idx];
+  previous.fieldRevisions=previous.fieldRevisions||[];
+  previous.fieldRevisions.push({savedAt:new Date().toISOString(),fieldCapture:record.fieldCapture});
+  previous.updatedAt=new Date().toISOString();
+  if(!previous.advancedSessions)previous.advancedSessions=[];
+ }else records.push(record);
  try{setRecords(records);activeFieldRecordId=record.id;renderRecords();window.alert('Ficha de campo guardada. Puedes completarla más adelante en modo avanzado.');}
  catch(e){window.alert('No se ha podido guardar la ficha. Comprueba el espacio disponible.');}
 }
 function loadFieldRecord(id){
  const record=getRecords().find(r=>r.id===id);if(!record||!record.fieldCapture)return;
+ const capture=(record.fieldRevisions&&record.fieldRevisions.length)?record.fieldRevisions[record.fieldRevisions.length-1].fieldCapture:record.fieldCapture;
  openSpecies(record.speciesKey);activeFieldRecordId=id;setMode('field');
- $('fieldDate').value=record.fieldCapture.date||'';$('fieldReference').value=record.fieldCapture.reference||'';$('fieldLocation').value=record.fieldCapture.location||'';$('fieldNotes').value=record.fieldCapture.notes||'';
- for(const [k,v] of Object.entries(record.fieldCapture.data||{})){const el=$('field_'+k);if(el)el.value=v;const status=$('field_status_'+k);if(status)status.value=(record.fieldCapture.dataStatus||{})[k]||'estimated';}
+ $('fieldDate').value=capture.date||'';$('fieldReference').value=capture.reference||'';$('fieldLocation').value=capture.location||'';$('fieldNotes').value=capture.notes||'';
+ for(const [k,v] of Object.entries(capture.data||{})){const el=$('field_'+k);if(el)el.value=v;const status=$('field_status_'+k);if(status)status.value=(capture.dataStatus||{})[k]||'estimated';}
 }
 
 
